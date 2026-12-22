@@ -12,4 +12,6 @@
 	(lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_TO_SOT_SMD.pretty") (options "") (descr "Surface mount transistor packages"))
 	(lib (name "Resistor_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Resistor_SMD.pretty") (options "") (descr "Resistor footprints, surface mount (SMD)"))
 	(lib (name "Connector_FFC-FPC") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_FFC-FPC.pretty") (options "") (descr "A1 display"))
+	(lib (name "Capacitor_Tantalum_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Capacitor_Tantalum_SMD.pretty") (options "") (descr "Tantalum capacitors, SMD"))
+	(lib (name "Connector_USB") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_USB.pretty") (options "") (descr "USB UART"))
 )

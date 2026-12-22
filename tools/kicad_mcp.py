@@ -5,6 +5,7 @@ import asyncio
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -75,9 +76,7 @@ def create(project: str, schematic: str) -> str:
     return str(base.with_suffix(".kicad_pro"))
 
 
-@server.tool()
-def check(project: str) -> str:
-    """Run schematic ERC and export XML netlist and SVG preview to build/."""
+def review_paths(project: str) -> tuple[Path, Path]:
     base = project_base(project)
     sch = base.with_suffix(".kicad_sch")
     if not sch.is_file() or sch.resolve() != sch:
@@ -86,11 +85,60 @@ def check(project: str) -> str:
     if out.resolve() != out:
         raise ValueError("Invalid build directory")
     out.mkdir(parents=True, exist_ok=True)
+    return sch, out
+
+
+@server.tool()
+def check(project: str) -> str:
+    """Run schematic ERC and export XML netlist and SVG preview to build/."""
+    sch, out = review_paths(project)
     erc = out / "erc.json"
     run_cli("sch", "erc", "--format", "json", "-o", erc, sch)
     run_cli("sch", "export", "netlist", "--format", "kicadxml", "-o", out / "netlist.xml", sch)
     run_cli("sch", "export", "svg", "-o", out, sch)
     return f"{out}\n{erc.read_text(encoding='utf-8')}"
+
+
+def drc(board: Path, out: Path, *, save: bool = False) -> str:
+    report = out / "drc.json"
+    run_cli("pcb", "drc", "--format", "json", "--schematic-parity", "--refill-zones",
+            *(["--save-board"] if save else []), "-o", report, board)
+    return report.read_text(encoding="utf-8")
+
+
+@server.tool()
+def add_board(project: str, board: str) -> str:
+    """Fill zones and check a new native PCB against its schematic before adding it."""
+    sch, out = review_paths(project)
+    dest = sch.with_suffix(".kicad_pcb")
+    if dest.exists():
+        raise FileExistsError(dest)
+    if not board.lstrip().startswith("(kicad_pcb"):
+        raise ValueError("Expected a native KiCad PCB")
+    with TemporaryDirectory(dir=out) as tmp:
+        stage = Path(tmp)
+        for source in (sch, sch.with_suffix(".kicad_pro")):
+            shutil.copyfile(source, stage / source.name)
+        candidate = stage / dest.name
+        candidate.write_text(board, encoding="utf-8", newline="\n")
+        report = drc(candidate, out, save=True)
+        result = json.loads(report)
+        if (result["unconnected_items"] or result["schematic_parity"] or
+                any(v["severity"] == "error" for v in result["violations"])):
+            raise ValueError(f"PCB did not pass KiCad checks. See {out / 'drc.json'}")
+        with dest.open("xb") as stream:
+            stream.write(candidate.read_bytes())
+    return f"{dest}\n{report}"
+
+
+@server.tool()
+def check_board(project: str) -> str:
+    """Check connectivity, copper zones, design rules and schematic parity without saving."""
+    sch, out = review_paths(project)
+    board = sch.with_suffix(".kicad_pcb")
+    if not board.is_file() or board.resolve() != board:
+        raise FileNotFoundError(board)
+    return drc(board, out)
 
 
 async def call(tool: str, arguments: dict) -> str:
@@ -115,6 +163,10 @@ if __name__ == "__main__":
         commands.add_parser("list")
         commands.add_parser("version")
         commands.add_parser("check").add_argument("project")
+        commands.add_parser("check_board").add_argument("project")
+        board_cmd = commands.add_parser("add_board")
+        board_cmd.add_argument("project")
+        board_cmd.add_argument("board", type=lambda p: Path(p).read_text(encoding="utf-8"))
         create_cmd = commands.add_parser("create")
         create_cmd.add_argument("project")
         create_cmd.add_argument("schematic", type=lambda p: Path(p).read_text(encoding="utf-8"))

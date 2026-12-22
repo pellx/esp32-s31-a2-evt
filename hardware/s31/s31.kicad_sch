@@ -12375,7 +12375,7 @@
 				)
 			)
 		)
-		(property "Value" "499R"
+		(property "Value" "0R"
 			(at 143.51 73.533 90)
 			(show_name no)
 			(do_not_autoplace no)

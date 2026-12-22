@@ -80,7 +80,7 @@ def cells(line):
     return [v.strip() for v in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
 
 
-def check_pins(body, issues):
+def check_pins(body, issues, count=18):
     lines = [line.strip() for line in body.splitlines() if line.strip().startswith("|")]
     if len(lines) < 2 or not all(line.endswith("|") for line in lines):
         issues.append("FPC 表缺失或存在不完整的行边界")
@@ -91,10 +91,10 @@ def check_pins(body, issues):
         issues.append("FPC 表头或分隔行与原格式不符")
     rows = [cells(line) for line in lines[2:]]
     ids = [row[0] if row else "" for row in rows]
-    expected = [str(i) for i in range(1, 19)]
+    expected = [str(i) for i in range(1, count+1)]
     if ids != expected:
         counts = Counter(ids)
-        issues.append(f"FPC 应为 1–18 脚各一行并顺序排列，实际 {len(ids)} 行")
+        issues.append(f"FPC 应为 1–{count} 脚各一行并顺序排列，实际 {len(ids)} 行")
         for label, numbers in [
             ("缺号", [i for i in expected if i not in counts]),
             ("重复", [i for i in counts if counts[i] > 1]),
@@ -131,6 +131,12 @@ def review(text):
         lines = [s for s in body.splitlines() if s.strip().startswith(names[0])]
         check_fields(lines[0] if len(lines) == 1 else "", names, label, issues)
     check_pins(body, issues)
+    touch = section(text, "屏端独立触摸排线待填表", issues)
+    lines = [s for s in touch.splitlines() if s.strip().startswith(MECHANICAL[0])]
+    check_fields(lines[0] if len(lines) == 1 else "", MECHANICAL, "触摸排线及插座", issues)
+    touch_issues = []
+    check_pins(touch, touch_issues, 6)
+    issues.extend("触摸 " + issue for issue in touch_issues)
     records = section(text, "接线前复核记录", issues)
     for label, names in CHECKS.items():
         matches = re.findall(r"(?m)^- \[([ xX])\] \*\*" + label + r"\*\*(.*)$", records)
@@ -173,11 +179,23 @@ def validate_module(root):
     with (root / "validation/hx28005/j1-j6.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f, strict=True))[1:]
     with (root / "pins.csv").open(encoding="utf-8-sig", newline="") as f:
-        board = {r[3]: r[8] for r in csv.reader(f) if r[0] == "J6"}
+        entries = [r for r in csv.reader(f) if r[0] in ("J6", "J9", "J10")]
+    board = {r[3]: r[8] for r in entries if r[0] == "J6"}
+    if len(entries) != 38:
+        raise ValueError("J6 / J9 / J10 逐针表应为 38 行")
+    for ref, signals in {
+        "J9": "GND /IO25 /IO20 /IO24 /IO23 /IO21 /IO22 GND +3V3_SD_LCD +3V3_SD_LCD /K1 /K2 /K3 /K4 NC NC NC NC",
+        "J10": "+3V3_SD_LCD /IO9 /IO8 /IO11 /IO10 GND",
+    }.items():
+        expected_pins = {str(i): n for i, n in enumerate(signals.split(), 1)}
+        actual = {r[3]: "NC" if r[8].startswith("unconnected-(" + ref + "-") else r[8]
+                  for r in entries if r[0] == ref}
+        if actual != expected_pins:
+            raise ValueError(f"{ref} 板侧针序与 A2 设计不符")
     # Hongxun V1.1 pp. 3-4. J1.13 is open only for the capacitive option.
     names = "+3V3 GND CS RESET DC MOSI SCK LED MISO SCL TP_RST SDA NC INT".split()
     pins = "1 14 11 13 12 9 8 2 10 4 6 5 - 7".split()
-    nets = "+3V3 GND /IO23 /IO25 /IO24 /IO21 /IO20 /IO2 /IO22 /IO8 /IO10 /IO9 - /IO11".split()
+    nets = "+3V3_SD_LCD GND /IO23 /IO25 /IO24 /IO21 /IO20 /IO2 /IO22 /IO8 /IO10 /IO9 - /IO11".split()
     modes = "电源输出 共地 输出 输出 输出 输出 输出 输出 输入 开漏 输出 双向开漏 悬空 输入".split()
     if len(rows) != 14 or board.get("3") != "/IO3" or len(board) != 14:
         raise ValueError("28005 / J6 应各有 14 脚，J6.3 为 GPIO3 备用")
@@ -188,7 +206,7 @@ def validate_module(root):
         if (len(row) != 6 or not row[5] or row[:5] != [str(i), name, pin, net, mode]
                 or (pin != "-" and board.get(pin) != net)):
             raise ValueError(f"28005 J1.{i} 与电容款线表或主板不符")
-        expected.append([f"J1.{i}", name, "OPEN" if pin == "-" else f"J6.{pin}"])
+        expected.append([f"J1.{i}", "3V3" if i == 1 else name, "OPEN" if pin == "-" else f"J6.{pin}"])
     if sorted(notes) != sorted(expected):
         raise ValueError("S31 原理图 07 区标注与线表不一致")
     print("28005 J1 / S31 J6 通过，13 根错序跳线，J1.13 和 J6.3 空置。未经实测。")

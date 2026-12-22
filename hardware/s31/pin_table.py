@@ -47,7 +47,7 @@ FUNCTIONS = {
     "IO35": ("GPIO35 / DAT0", "双向", SD, "36"),
     "IO36": ("GPIO36 / VDD_SPI 绑带", "绑带输入", "模组 R10 已上拉，勿外拉低，电压选择受 eFuse 影响", "15、18、21、60"),
     "IO37": ("GPIO37 / JTAG 绑带", "绑带输入", "无片内上下拉，须外部定电平，默认 eFuse 忽略该脚", "18、22"),
-    "IO38": ("GPIO38 / SD_CD_N", "输入", "独立卡检测，开关极性待实测", "36"),
+    "IO38": ("GPIO38 / SD_CD_N", "输入", "独立卡检测，空座高、插卡低有效，电平待实测", "36"),
     "IO39": ("GPIO39 / SD_CLK", "输出", SD, "36"),
     "IO40": ("GPIO40 / SD_CMD", "双向", SD, "36"),
     "IO60": ("GPIO60 / 启动及 ROM 日志", "绑带输入", "片内弱上拉，下载时保持高，禁止与 GPIO61 同时为低", "18–21"),
@@ -148,7 +148,7 @@ def port_info(ref, pin, name, net, module_pin):
     if pin == "SH":
         return "屏蔽壳", "地", "0 V", "同号固定焊盘合并为一行，接板地", ""
     if ref == "J4" and pin == "10":
-        return "DET_A", "开关公共端", "0 V", "接地，检测开关接点及极性待核对", ""
+        return "DET_A", "开关公共端", "0 V", "接地，9、10 脚空座断开、插卡闭合，通断待实测", ""
     if net == "GND":
         return "GND", "地", "0 V", "公共地", ""
     if ref == "J2":
@@ -156,7 +156,7 @@ def port_info(ref, pin, name, net, module_pin):
     if ref == "J3" and pin == "1":
         return "VBUS", "电源输出", "5 V（使能后）", "500 mA 为设计预算，禁止反向供电", ""
     if ref == "J5":
-        return ("VoP" if pin == "1" else "VoN"), "桥接输出", "3.3 V 供电的开关波形", "接 8 Ω 无源扬声器，两端均不得接地", AMP
+        return ("VoP" if pin == "1" else "VoN"), "桥接输出", "3.3 V 供电的开关波形", "接 8 Ω 无源扬声器，两端均不得接地。JST B2B-PH-K-S(LF)(SN)，镀后成品孔径目标 Ø0.825 mm（0.80–0.85 mm），待确认板厂公差及试装。U4 EP（工程脚号 9）现接 GND，原厂接法未核实", AMP
     if net == "+3V3":
         note = "卡电源，近端去耦" if ref == "J4" else "板上供电输出，禁止外部反灌"
         return "3V3", "电源输出", "3.3 V", note, MODULE + " 表6-2 第44页"
@@ -219,7 +219,7 @@ def make_rows(root):
             if ref == "J6":
                 note += "。实验排针，不能直插 18 针屏"
             if ref == "J4":
-                note += "。脚号按现图，卡座原厂图待复核"
+                note += "。已按 Molex SD-104031-001 Rev B2 复核焊盘几何、脚号、方向和检测开关，卡口朝下，插拔待实测"
             status = "网表已连接" if peers else "NC"
             if direction == "待复核" or (not peers and key not in {("U1", "21"), ("U1", "26")}):
                 status += "，待处理"

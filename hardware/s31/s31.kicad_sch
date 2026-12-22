@@ -5,7 +5,7 @@
 	(uuid "d74b091f-70a6-48ba-a588-c6d094ad7d3a")
 	(paper "A3")
 	(title_block
-		(title "ESP32-S31 / Wi-Fi, TFT, audio & USB host")
+		(title "ESP32-S31 / Wi-Fi, microSD, audio & USB host")
 		(date "2026-12-22")
 		(rev "A0-WIP")
 	)
@@ -5763,6 +5763,185 @@
 			)
 			(embedded_fonts no)
 		)
+	)
+	(text "05    MICROSD   |   SLOT 1   /   1-BIT"
+		(exclude_from_sim no)
+		(at 195.58 154.94 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "17117fd6-2701-4a06-b612-b78e0ecaddd3")
+	)
+	(text "J5   1 +   /   2 -     Keep both outputs isolated from ground."
+		(exclude_from_sim no)
+		(at 21.59 201.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20b9c4af-f4ee-40ba-aaaf-43aa469bcdf9")
+	)
+	(text "03    USB HOST   |   J3   TYPE A   /   5 V OUT"
+		(exclude_from_sim no)
+		(at 195.58 62.23 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2aac470c-3965-425c-b031-4a14373e96f9")
+	)
+	(text "IO4 = VBUS EN     IO5 = FAULT (active low)     NO BACKFEED"
+		(exclude_from_sim no)
+		(at 255.27 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3232cab9-6b05-44c2-ae12-c149715e3516")
+	)
+	(text "Hold BOOT, pulse RESET, then release BOOT."
+		(exclude_from_sim no)
+		(at 129.54 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "39463f18-8158-411f-9312-3f064d76bdd4")
+	)
+	(text "04    I2S AUDIO   |   8 OHM BTL"
+		(exclude_from_sim no)
+		(at 21.59 154.94 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "573cb1f9-f230-4ef1-a0df-eaeb4d6da760")
+	)
+	(text "01    MCU  /  RESET  /  UART0"
+		(exclude_from_sim no)
+		(at 21.59 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e16028f-4102-428c-adee-b514e293837f")
+	)
+	(text "Confirm the exact 18-pin panel and touch pinout before connection."
+		(exclude_from_sim no)
+		(at 204.47 245.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6435697c-8da2-4920-8c4a-780f837beeeb")
+	)
+	(text "Verify U4 exposed pad, USB impedance and supply transients before fabrication."
+		(exclude_from_sim no)
+		(at 204.47 251.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "67013653-3380-458f-a6bf-956e3add5493")
+	)
+	(text "06    GPIO   |   3.3 V LOGIC"
+		(exclude_from_sim no)
+		(at 21.59 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ec0017d-5f02-41bf-ba92-9c7b27baad6d")
+	)
+	(text "J1   1 TX   /   2 RX   /   3 GND"
+		(exclude_from_sim no)
+		(at 129.54 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89a4cf6a-7afe-490b-9f1f-7acfe2c53dd9")
+	)
+	(text "IO38 = CARD DETECT (active low)"
+		(exclude_from_sim no)
+		(at 284.48 204.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c1f67a7-dc80-4b9b-987d-3e418e1c7d9c")
+	)
+	(text "J6 is a GPIO header. No display FPC or backlight circuit is fitted."
+		(exclude_from_sim no)
+		(at 204.47 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b11762cc-7ef4-44f0-bc5f-ac5ccbb5939c")
+	)
+	(text "A0-WIP    /    ENGINEERING REVIEW ONLY"
+		(exclude_from_sim no)
+		(at 204.47 229.87 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb3a711a-bcee-4a6b-a0b3-646e8b5de9a3")
+	)
+	(text "02    POWER   |   J2   +5 V IN   /   3.3 V BUCK"
+		(exclude_from_sim no)
+		(at 195.58 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 23 93 114 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "efa2b5d9-47aa-4130-bbb3-986d4847d115")
 	)
 	(junction
 		(at 273.05 38.1)
@@ -19457,6 +19636,13 @@
 			)
 		)
 	)
+	(rectangle (start 16 14)(end 189 150)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "f164bf24-97ce-4e32-a055-0166129aa5b3"))
+	(rectangle (start 191 14)(end 405 57)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "d70aa5d1-bed9-4f08-82c8-c6d05f468d52"))
+	(rectangle (start 191 59)(end 405 150)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "bf0e7fee-ac33-4d99-9496-f8d0a68b75b2"))
+	(rectangle (start 16 152)(end 189 206)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "d3e9171e-b2f8-4be9-bc25-106273b3f07e"))
+	(rectangle (start 191 152)(end 405 222)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "60fde356-bba4-4a71-9593-c26f2ac29d4a"))
+	(rectangle (start 16 209)(end 189 273)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "ed827ae2-4c99-417c-b744-114677826ecc"))
+	(rectangle (start 191 224)(end 405 252)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "7790a183-41ee-4809-a1ee-d0b62ed74d50"))
 	(sheet_instances
 		(path "/"
 			(page "1")

@@ -22,6 +22,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
+from pathlib import PurePosixPath
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime
@@ -47,12 +49,66 @@ FAB_FILES = """README.md s31-B_Cu.gbl s31-B_Mask.gbs s31-B_Paste.gbp s31-B_Silks
 s31-Edge_Cuts.gm1 s31-F_Cu.gtl s31-F_Mask.gts s31-F_Paste.gtp s31-F_Silkscreen.gto
 s31-NPTH.drl s31-PTH.drl s31-job.gbrjob""".split()
 
-
-def verify_release(root, summary):
-    """只校验约定的发行文件。不会把清单里的任意路径作为读文件的指令。"""
+def expected_release_files():
     expected = set(FILES) | set(RELEASE_FILES)
     expected.update(f"3dmodels/{ref}.step" for ref in LOCAL)
     expected.update(f"fabrication-review/{name}" for name in FAB_FILES)
+    return expected
+
+
+def parse_manifest(data, expected):
+    hashes = {}
+    for line in data.decode("utf-8-sig").splitlines():
+        digest, sep, name = line.partition("  ")
+        if not sep or name not in expected or name in hashes or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError(f"无效或重复的发行清单条目 {name!r}")
+        hashes[name] = digest
+    if hashes.keys() != expected:
+        raise ValueError(f"清单缺项 {sorted(expected - hashes.keys())}")
+    return hashes
+
+
+def verify_zip_archive(archive, expected, checksum=None):
+    archive = Path(archive).resolve()
+    if not archive.is_file() or archive.suffix.lower() != ".zip":
+        raise ValueError(f"ZIP 不存在或扩展名不符 {archive}")
+    if checksum is not None:
+        line = Path(checksum).read_text(encoding="utf-8-sig").strip()
+        digest, sep, name = line.partition("  ")
+        if not sep or name != archive.name or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError("外部 ZIP SHA256 文件格式不符")
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            raise ValueError("外部 ZIP SHA256 与 ZIP 内容不符")
+    with zipfile.ZipFile(archive) as z:
+        infos = z.infolist()
+        names = [info.filename for info in infos]
+        if len(names) != len(set(names)):
+            raise ValueError("ZIP 含重复文件名")
+        if any(info.is_dir() for info in infos):
+            raise ValueError("ZIP 不应含目录条目")
+        if not names:
+            raise ValueError("ZIP 为空")
+        parsed = [PurePosixPath(name) for name in names]
+        if any(name.is_absolute() or "\\" in raw or ".." in name.parts or len(name.parts) < 2
+               for raw, name in zip(names, parsed)):
+            raise ValueError("ZIP 含绝对路径、反斜杠或越界路径")
+        roots = {name.parts[0] for name in parsed}
+        if roots != {"ESP32-S31-A0-WIP"}:
+            raise ValueError(f"ZIP 顶层目录不符 {sorted(roots)}")
+        rel = {"/".join(name.parts[1:]) for name in parsed}
+        if rel != expected | {"SHA256SUMS.txt"}:
+            raise ValueError(f"ZIP 文件集合不符，缺少 {sorted(expected | {'SHA256SUMS.txt'} - rel)}，多出 {sorted(rel - (expected | {'SHA256SUMS.txt'}))}")
+        prefix = "ESP32-S31-A0-WIP/"
+        hashes = parse_manifest(z.read(prefix + "SHA256SUMS.txt"), expected)
+        for name, digest in hashes.items():
+            if hashlib.sha256(z.read(prefix + name)).hexdigest() != digest:
+                raise ValueError(f"ZIP 内文件内容已变化 {name}")
+    return len(names)
+
+
+def verify_release(root, summary):
+    """只校验约定的发行文件。不会把清单里的任意路径作为读文件的指令。"""
+    expected = expected_release_files()
     manifest = root / "SHA256SUMS.txt"
     if not manifest.is_file() or root not in manifest.resolve().parents:
         raise ValueError("缺少发行清单 SHA256SUMS.txt 或其指向包外")
@@ -559,9 +615,13 @@ def main():
     parser.add_argument("--share", type=Path, help="KiCad 数据目录，含 template、symbols、footprints 和 3dmodels")
     parser.add_argument("--output", type=Path, help="结果父目录，默认使用系统临时目录")
     parser.add_argument("--release", action="store_true", help="先逐项核对 A0-WIP 发行包 SHA256SUMS.txt")
+    parser.add_argument("--zip", type=Path, help="直接核对 A0-WIP ZIP 的顶层目录、文件集合和内部清单")
+    parser.add_argument("--sha256", type=Path, help="与 --zip 配套的外部 SHA256 文件")
     args = parser.parse_args()
     if args.cli and args.kicad_cli:
         parser.error("请只传一次 kicad-cli")
+    if args.sha256 and not args.zip:
+        parser.error("--sha256 需要同时提供 --zip")
     if args.output:
         args.output.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix="s31-check-", dir=args.output)).resolve()
@@ -573,6 +633,10 @@ def main():
 
         log(f"开始 {summary['started']}\n工程 {args.root.resolve()}\n结果目录 {output}")
         try:
+            if args.zip:
+                count = verify_zip_archive(args.zip, expected_release_files(), args.sha256)
+                summary["zip_entries"] = count
+                log(f"ZIP 级清单核对通过，共 {count} 个文件条目")
             with tempfile.TemporaryDirectory(dir=output, prefix="project-") as temp:
                 verify(args, Path(temp), output, summary, log)
             code = int(bool(summary["issues"]))

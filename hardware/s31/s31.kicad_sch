@@ -11225,7 +11225,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_A_Molex_67643_Horizontal"
+		(property "Footprint" "S31:USB_A_67643_Edge"
 			(at 365.76 123.19 0)
 			(hide yes)
 			(show_name no)

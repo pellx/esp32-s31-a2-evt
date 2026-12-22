@@ -207,6 +207,10 @@
       {
         "netclass": "Power",
         "pattern": "*PWR*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/GND"
       }
     ]
   },

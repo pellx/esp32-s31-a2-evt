@@ -29,10 +29,11 @@
 
 ```powershell
 python -X utf8 verify_bundle.py --release --kicad-cli kicad-cli
+python -X utf8 verify_bundle.py --release --zip "E:\path\ESP32-S31-A0-WIP.zip" --sha256 "E:\path\ESP32-S31-A0-WIP.sha256" --kicad-cli kicad-cli
 python -X utf8 validation/check_display.py
 ```
 
-第一条先检查 SHA256SUMS.txt 中的 51 个文件，再在临时目录重建工程，检查网表、BOM、每个引脚、报告、模型和图板一致性，预期返回 0。校验只验证文件完整性。直接检查 Git 工作区时省略 `--release`，该目录没有打包时生成的清单。三维核对以本版 KiCad 库的模型几何为基准，升级库后可能需要重新审核。第二条只检查屏幕资料完整性，预期返回 1。不要把这项待核状态作为电气检查通过的依据。
+第一条先检查 SHA256SUMS.txt 中的 51 个文件，再在临时目录重建工程，检查网表、BOM、每个引脚、报告、模型和图板一致性，预期返回 0。第二条在同一基础上增加 ZIP 顶层目录、52 个 ZIP 条目、内部清单、外部 ZIP SHA256 和包内脚本实跑校验，预期返回 0。校验只验证文件完整性、静态工程和脚本结果。直接检查 Git 工作区时省略 `--release`，该目录没有打包时生成的清单。三维核对以本版 KiCad 库的模型几何为基准，升级库后可能需要重新审核。第三条只检查屏幕资料完整性，预期返回 1。不要把这项待核状态作为电气检查通过的依据。
 
 以下两项必须使用带 pcbnew 的 KiCad Python。结果见 [USB 极性及走线](reports/usb.txt) 和 [对侧地铜采样](reports/usb-ground.json)。D+ 和 D- 极性与各自回流孔已核查，串阻至 J3 的最长参考地缺口约 2.26 mm。实际眼图和阻抗未验证。
 

@@ -13,6 +13,7 @@ DM DP IO48 IO49 IO50 IO51 IO52 IO53""".split()
 def check():
     sym = (ROOT / 'S31.kicad_sym').read_text(encoding='utf8')
     fp = (ROOT / 'S31.pretty/ESP32-S31-WROOM-1.kicad_mod').read_text(encoding='utf8')
+    sym = sym.split('\n\t(symbol "ESP32-S31-WROOM-1"', 1)[1].split('\n\t(symbol "', 1)[0]
     pins = re.findall(r'\(pin \w+ line.*?\(name "([^"]+)".*?\(number "(\d+)"', sym, re.S)
     assert sorted((int(n), p) for p, n in pins) == list(enumerate(names, 1))
     pads = re.findall(r'\(pad "(\d+)" smd rect\s+\(at ([-.\d]+) ([-.\d]+)\)\s+\(size ([.\d]+) ([.\d]+)\)', fp)

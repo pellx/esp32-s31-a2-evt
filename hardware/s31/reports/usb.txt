@@ -1,0 +1,13 @@
+KiCad 10.0.9  main\hardware\s31\s31.kicad_pcb
+  /PHY_D-  U1.54 -> R6.1  2.976985 mm  vias=1
+  /USB_D-  R6.2 -> D1.1 -> D1.6 -> J3.2  18.580307 mm  vias=0
+D- total=21.557291 mm  vias=1
+  /PHY_D- via (128.65, 110.60) mm  OK
+  GND via (128.42, 109.70) mm  OK
+  /PHY_D+  U1.55 -> R7.1  2.976985 mm  vias=1
+  /USB_D+  R7.2 -> D1.3 -> D1.4 -> J3.3  19.135353 mm  vias=0
+D+ total=22.112338 mm  vias=1
+  /PHY_D+ via (128.65, 111.82) mm  OK
+  GND via (128.65, 112.72) mm  OK
+Delta=0.555046 mm  limits: delta<=0.556 mm, each<=22.113 mm
+PASS

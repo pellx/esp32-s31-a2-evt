@@ -537,4 +537,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # 管道和重定向使用 UTF-8，避免非中文 Windows 的控制台代码页丢失日志。
+    for stream in (sys.stdout, sys.stderr):
+        if not stream.isatty() and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     sys.exit(main())

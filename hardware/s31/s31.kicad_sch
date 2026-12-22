@@ -10,6 +10,405 @@
 		(rev "A0-WIP")
 	)
 	(lib_symbols
+		(symbol "Connector:Micro_SD_Card_Det2"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at -16.51 17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Micro_SD_Card_Det2"
+				(at 16.51 17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" ""
+				(at 52.07 17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=&productname=&series=DM3&documenttype=Catalog&lang=en&documentid=D49662_en"
+				(at 2.54 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Micro SD Card Socket with two card detection pins"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector SD microsd"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "microSD*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Micro_SD_Card_Det2_0_1"
+				(polyline
+					(pts
+						(xy -8.89 -8.89) (xy -8.89 11.43) (xy -1.27 11.43) (xy 2.54 15.24) (xy 3.81 15.24) (xy 3.81 13.97)
+						(xy 6.35 13.97) (xy 7.62 15.24) (xy 20.32 15.24) (xy 20.32 -8.89) (xy -8.89 -8.89)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -7.62 10.795)
+					(end -5.08 9.525)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 8.255)
+					(end -5.08 6.985)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 5.715)
+					(end -5.08 4.445)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 3.175)
+					(end -5.08 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 0.635)
+					(end -5.08 -0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 -1.905)
+					(end -5.08 -3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 -4.445)
+					(end -5.08 -5.715)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -7.62 -6.985)
+					(end -5.08 -8.255)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 16.51 15.24) (xy 16.51 16.51) (xy -19.05 16.51) (xy -19.05 -16.51) (xy 16.51 -16.51) (xy 16.51 -8.89)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Micro_SD_Card_Det2_1_1"
+				(pin bidirectional line
+					(at -22.86 10.16 0)
+					(length 3.81)
+					(name "DAT2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -22.86 7.62 0)
+					(length 3.81)
+					(name "DAT3/CD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -22.86 5.08 0)
+					(length 3.81)
+					(name "CMD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -22.86 2.54 0)
+					(length 3.81)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -22.86 0 0)
+					(length 3.81)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -22.86 -2.54 0)
+					(length 3.81)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -22.86 -5.08 0)
+					(length 3.81)
+					(name "DAT0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -22.86 -7.62 0)
+					(length 3.81)
+					(name "DAT1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -22.86 -12.7 0)
+					(length 3.81)
+					(name "DET_B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -22.86 -10.16 0)
+					(length 3.81)
+					(name "DET_A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 20.32 -12.7 180)
+					(length 3.81)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:USB_A"
 			(pin_names
 				(offset 1.016)
@@ -4106,6 +4505,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 95.25) (xy 104.14 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06ce8626-7b04-4778-a5da-39d40b646d8f")
+	)
+	(wire
+		(pts
 			(xy 139.7 71.12) (xy 137.16 71.12)
 		)
 		(stroke
@@ -4176,6 +4585,16 @@
 	)
 	(wire
 		(pts
+			(xy 337.82 171.45) (xy 337.82 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10be4614-eddc-49a2-871e-e23ed136684e")
+	)
+	(wire
+		(pts
 			(xy 60.96 82.55) (xy 58.42 82.55)
 		)
 		(stroke
@@ -4216,6 +4635,16 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 180.34) (xy 234.95 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19e94364-a76a-4e8c-ac39-6d28a6387c7b")
+	)
+	(wire
+		(pts
 			(xy 116.84 41.91) (xy 119.38 41.91)
 		)
 		(stroke
@@ -4223,6 +4652,26 @@
 			(type default)
 		)
 		(uuid "1ac209dd-3ffb-4919-8c05-482603292a57")
+	)
+	(wire
+		(pts
+			(xy 238.76 204.47) (xy 238.76 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d23b5ea-3513-492b-98ef-bb91b8a7700b")
+	)
+	(wire
+		(pts
+			(xy 238.76 196.85) (xy 238.76 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e10e03e-b40a-42a0-b3ad-5b19c2fcc7f9")
 	)
 	(wire
 		(pts
@@ -4236,6 +4685,16 @@
 	)
 	(wire
 		(pts
+			(xy 214.63 176.53) (xy 217.17 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2335e10a-8bec-4164-bdb0-69e53fa1ec40")
+	)
+	(wire
+		(pts
 			(xy 210.82 80.01) (xy 210.82 77.47)
 		)
 		(stroke
@@ -4243,6 +4702,16 @@
 			(type default)
 		)
 		(uuid "2856461a-855c-4cde-8028-1575b6002081")
+	)
+	(wire
+		(pts
+			(xy 355.6 171.45) (xy 355.6 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29a0d058-b703-4bdb-81d9-392dd488f80e")
 	)
 	(wire
 		(pts
@@ -4263,6 +4732,16 @@
 			(type default)
 		)
 		(uuid "2bd84820-8892-4484-ab3a-68c4f38b82e4")
+	)
+	(wire
+		(pts
+			(xy 214.63 196.85) (xy 214.63 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d725155-4a33-4d70-a2f9-d4294d3a0b41")
 	)
 	(wire
 		(pts
@@ -4293,6 +4772,16 @@
 			(type default)
 		)
 		(uuid "32800e09-90d3-4edc-8e2a-c50f6924c1f4")
+	)
+	(wire
+		(pts
+			(xy 245.11 175.26) (xy 242.57 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3412487f-2618-4de6-982c-4c38935d6147")
 	)
 	(wire
 		(pts
@@ -4346,6 +4835,16 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 187.96) (xy 232.41 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41ec4ef8-ea1a-4fcb-90b8-04d30b339829")
+	)
+	(wire
+		(pts
 			(xy 350.52 80.01) (xy 350.52 77.47)
 		)
 		(stroke
@@ -4353,6 +4852,16 @@
 			(type default)
 		)
 		(uuid "4232a705-37c2-4a63-ba85-344675874a3d")
+	)
+	(wire
+		(pts
+			(xy 207.01 176.53) (xy 204.47 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b0c20ff-492a-4ce5-8161-133347b0428c")
 	)
 	(wire
 		(pts
@@ -4403,6 +4912,16 @@
 			(type default)
 		)
 		(uuid "5ca2fff1-5e19-4aa3-b417-8f0b3723a2ee")
+	)
+	(wire
+		(pts
+			(xy 245.11 190.5) (xy 242.57 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fe09a64-dedb-42fe-ab9c-c1f0ec532732")
 	)
 	(wire
 		(pts
@@ -4506,6 +5025,16 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 185.42) (xy 242.57 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f960e80-019b-40a7-9e3c-981ad6ff1bc6")
+	)
+	(wire
+		(pts
 			(xy 60.96 143.51) (xy 58.42 143.51)
 		)
 		(stroke
@@ -4546,6 +5075,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 100.33) (xy 104.14 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b6b7a57-ed71-49bc-b2e4-6bb85bf1b1ba")
+	)
+	(wire
+		(pts
 			(xy 147.32 71.12) (xy 149.86 71.12)
 		)
 		(stroke
@@ -4566,6 +5105,26 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 172.72) (xy 242.57 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ea88ef0-4c9c-48df-9e03-ab83815f2f2b")
+	)
+	(wire
+		(pts
+			(xy 320.04 179.07) (xy 320.04 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fd8c785-0a9d-480e-99ab-4c4cfaf711c9")
+	)
+	(wire
+		(pts
 			(xy 232.41 80.01) (xy 232.41 77.47)
 		)
 		(stroke
@@ -4573,6 +5132,16 @@
 			(type default)
 		)
 		(uuid "83f76bfa-ac9c-4df9-9758-c4db73e9b5f3")
+	)
+	(wire
+		(pts
+			(xy 337.82 179.07) (xy 337.82 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84750c1d-1cae-4818-be5d-1e4f3e07e67c")
 	)
 	(wire
 		(pts
@@ -4636,6 +5205,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 92.71) (xy 104.14 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "917957c0-d916-44b9-a9f0-e2b71ab9d869")
+	)
+	(wire
+		(pts
 			(xy 29.21 38.1) (xy 29.21 35.56)
 		)
 		(stroke
@@ -4673,6 +5252,16 @@
 			(type default)
 		)
 		(uuid "99d8533f-5976-4d76-b393-fe9ffc35513b")
+	)
+	(wire
+		(pts
+			(xy 288.29 190.5) (xy 290.83 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d6c26b5-8d4d-43d5-ad35-7606b7da9ec9")
 	)
 	(wire
 		(pts
@@ -4766,6 +5355,36 @@
 	)
 	(wire
 		(pts
+			(xy 355.6 179.07) (xy 355.6 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b604dd9d-1663-4aad-828e-9185d4d627a9")
+	)
+	(wire
+		(pts
+			(xy 391.16 179.07) (xy 391.16 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6346589-3c90-4bd8-b3cc-30d75334f833")
+	)
+	(wire
+		(pts
+			(xy 391.16 171.45) (xy 391.16 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9341d89-13a9-4501-93d7-bf81f6b3e435")
+	)
+	(wire
+		(pts
 			(xy 377.19 80.01) (xy 377.19 77.47)
 		)
 		(stroke
@@ -4806,6 +5425,16 @@
 	)
 	(wire
 		(pts
+			(xy 320.04 171.45) (xy 320.04 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3917dee-e2f9-48b5-aa76-4db4d3e94664")
+	)
+	(wire
+		(pts
 			(xy 90.17 38.1) (xy 90.17 35.56)
 		)
 		(stroke
@@ -4836,6 +5465,16 @@
 	)
 	(wire
 		(pts
+			(xy 302.26 171.45) (xy 302.26 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cae81d62-37e6-4dac-8350-6d1aac0fe38c")
+	)
+	(wire
+		(pts
 			(xy 365.76 133.35) (xy 365.76 135.89)
 		)
 		(stroke
@@ -4843,6 +5482,16 @@
 			(type default)
 		)
 		(uuid "ce879b18-2e7e-452c-afdc-6ad092339e9b")
+	)
+	(wire
+		(pts
+			(xy 245.11 170.18) (xy 242.57 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ced982f0-f616-4362-8d24-c0e856db079d")
 	)
 	(wire
 		(pts
@@ -4876,6 +5525,16 @@
 	)
 	(wire
 		(pts
+			(xy 373.38 179.07) (xy 373.38 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2de8aa6-9fd0-4345-822f-d1e64b4f4a31")
+	)
+	(wire
+		(pts
 			(xy 73.66 39.37) (xy 73.66 41.91)
 		)
 		(stroke
@@ -4883,6 +5542,26 @@
 			(type default)
 		)
 		(uuid "d4f79b33-c8a8-46b9-80ab-200cac6a928a")
+	)
+	(wire
+		(pts
+			(xy 373.38 171.45) (xy 373.38 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc37bbc1-af81-46a4-96d4-bac254cc2f64")
+	)
+	(wire
+		(pts
+			(xy 245.11 167.64) (xy 242.57 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcf3afab-4e17-4112-9388-32c4c3edb301")
 	)
 	(wire
 		(pts
@@ -4916,6 +5595,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 97.79) (xy 104.14 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaa96a96-7e29-4b1e-b7bc-dca77aee253e")
+	)
+	(wire
+		(pts
 			(xy 299.72 119.38) (xy 299.72 116.84)
 		)
 		(stroke
@@ -4926,6 +5615,16 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 177.8) (xy 242.57 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee48acaf-34a8-47d4-a35e-7352660a61f3")
+	)
+	(wire
+		(pts
 			(xy 363.22 135.89) (xy 365.76 135.89)
 		)
 		(stroke
@@ -4933,6 +5632,16 @@
 			(type default)
 		)
 		(uuid "efc7e51e-98fb-4ed0-b968-8df347561c41")
+	)
+	(wire
+		(pts
+			(xy 245.11 182.88) (xy 242.57 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0a62766-abf6-4f5c-be98-666a0742feaf")
 	)
 	(wire
 		(pts
@@ -4974,6 +5683,46 @@
 		)
 		(uuid "f72a5316-cffc-487c-aa4a-c53903173240")
 	)
+	(wire
+		(pts
+			(xy 302.26 179.07) (xy 302.26 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa7d7c99-d558-45e9-a383-7699f8cceb2a")
+	)
+	(wire
+		(pts
+			(xy 214.63 204.47) (xy 214.63 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "feb1b968-2125-4286-b7e3-3976d04f8d86")
+	)
+	(label "SD_D2"
+		(at 242.57 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "04827c0b-fb93-420e-a959-ce28d8fafa21")
+	)
+	(label "SD_CMD"
+		(at 104.14 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "04db7536-0043-4454-b69d-b3648b61cbda")
+	)
 	(label "BOOT"
 		(at 138.43 41.91 270)
 		(effects
@@ -5004,6 +5753,26 @@
 		)
 		(uuid "15fc92ac-cb21-4e75-beb6-3a448997c58e")
 	)
+	(label "SD_D1"
+		(at 242.57 185.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "17c1f180-0537-452e-af5d-8892631daa1a")
+	)
+	(label "SD_D1"
+		(at 320.04 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "21d96b46-ccc6-4dd5-9df3-e97521242188")
+	)
 	(label "PHY_D+"
 		(at 224.79 133.35 180)
 		(effects
@@ -5013,6 +5782,16 @@
 			(justify right bottom)
 		)
 		(uuid "228e61df-9a2b-480b-9a65-e56ec2b79c6d")
+	)
+	(label "SD_D0"
+		(at 104.14 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "23171722-7833-42fb-a82c-2fd4330df2bc")
 	)
 	(label "USB_EN"
 		(at 58.42 102.87 180)
@@ -5024,6 +5803,16 @@
 		)
 		(uuid "28f7cfb2-58ef-46a1-ae97-820ff62f8e30")
 	)
+	(label "SD_D3"
+		(at 242.57 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "298ff368-fffe-410d-b265-0d88a25e9f7f")
+	)
 	(label "USB_D-"
 		(at 292.1 124.46 180)
 		(effects
@@ -5033,6 +5822,16 @@
 			(justify right bottom)
 		)
 		(uuid "2a4ebb5f-3641-4f93-9c97-bd4fe55fd9ec")
+	)
+	(label "SD_CMD"
+		(at 242.57 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "359e1c25-ab97-48ff-9ce8-6ed4d3d0c87e")
 	)
 	(label "EN"
 		(at 73.66 41.91 270)
@@ -5084,6 +5883,26 @@
 		)
 		(uuid "532d0a75-80af-4d1e-87cb-113a37263552")
 	)
+	(label "SD_D2"
+		(at 337.82 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5b7139ba-4617-438d-991f-a3360ae23d9f")
+	)
+	(label "SD_D0"
+		(at 302.26 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e3e7095-53d7-4954-b80a-48d219ab77f4")
+	)
 	(label "BST"
 		(at 316.23 31.75 90)
 		(effects
@@ -5133,6 +5952,16 @@
 			(justify left bottom)
 		)
 		(uuid "860027b9-8460-4d45-a1aa-bf4a800e24ba")
+	)
+	(label "SD_D0"
+		(at 242.57 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "86618ca0-8cce-4a14-bb42-f50fd45b5218")
 	)
 	(label "USB_EN"
 		(at 262.89 90.17 180)
@@ -5194,6 +6023,26 @@
 		)
 		(uuid "972dabf1-ba85-4587-9d34-d6fcd05e2698")
 	)
+	(label "SD_CD_N"
+		(at 104.14 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b44f7f5-4480-4576-919c-bef8fcf8d1ae")
+	)
+	(label "SD_CLK"
+		(at 217.17 176.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d843786-0575-4697-995d-d3f221d473bc")
+	)
 	(label "HOST_5V"
 		(at 375.92 118.11 0)
 		(effects
@@ -5224,6 +6073,26 @@
 		)
 		(uuid "a2bde007-9c73-4d4d-9259-0f819c89a048")
 	)
+	(label "SD_CD_N"
+		(at 242.57 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a809b44f-e3fa-4d7c-aa6f-3725048075b6")
+	)
+	(label "SD_CLK"
+		(at 242.57 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "adb79052-b6f4-4712-8ede-d7d1bff41af0")
+	)
 	(label "SW"
 		(at 298.45 38.1 0)
 		(effects
@@ -5233,6 +6102,26 @@
 			(justify left bottom)
 		)
 		(uuid "af2401c7-d11a-4f27-9609-3a840fdc5e89")
+	)
+	(label "SD_CMD"
+		(at 373.38 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b2ba29bc-3d38-4e05-9ca5-360bff8d622e")
+	)
+	(label "SD_CD_N"
+		(at 391.16 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b3e6f784-a07f-4d52-8099-99b9df4718c4")
 	)
 	(label "SW"
 		(at 316.23 44.45 270)
@@ -5253,6 +6142,26 @@
 			(justify left bottom)
 		)
 		(uuid "c39ef8ce-b453-4188-a724-13f745ad4b3c")
+	)
+	(label "SD_CK0"
+		(at 104.14 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c57b4471-16bd-423f-8855-ca2ed5ddc13c")
+	)
+	(label "SD_D3"
+		(at 355.6 181.61 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c96c464e-7a84-47c3-96c3-405f6182acb2")
 	)
 	(label "USB_D-"
 		(at 375.92 125.73 0)
@@ -5303,6 +6212,16 @@
 			(justify right bottom)
 		)
 		(uuid "d0b05668-05ea-4829-9932-6e6fed70397f")
+	)
+	(label "SD_CK0"
+		(at 204.47 176.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d3275e49-6d39-45a0-a9bf-9f5d0aa4f309")
 	)
 	(label "USB_D+"
 		(at 292.1 127 180)
@@ -5383,6 +6302,84 @@
 			(justify right bottom)
 		)
 		(uuid "f2c7294a-f7c8-4a06-962c-c3e701776815")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 337.82 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0276b3a3-2e75-4500-98be-71ec9f934834")
+		(property "Reference" "#PWR45"
+			(at 337.82 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 337.82 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 337.82 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 337.82 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "214c869f-7f6d-4675-9972-2f10ca2ec79d")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR45")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -5779,6 +6776,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 238.76 207.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0f95e3d5-b525-4406-9e21-e8fa25fdb0fe")
+		(property "Reference" "#PWR55"
+			(at 238.76 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 210.947 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 238.76 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c43ae9f9-7178-48e5-b24f-91cf9a5dca41")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR55")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 199.39 40.64 90)
 		(unit 1)
@@ -5851,6 +6926,84 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 238.76 194.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "11b0a1fb-7c69-45c3-a897-ca35d7296297")
+		(property "Reference" "#PWR50"
+			(at 238.76 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 238.76 190.373 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 238.76 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c46ad31-8090-429f-8de0-556bf4a2d06a")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR50")
 					(unit 1)
 				)
 			)
@@ -6327,6 +7480,113 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Micro_SD_Card_Det2")
+		(at 267.97 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2a2e4db3-c0af-42bc-99b6-a019ab3c3788")
+		(property "Reference" "J4"
+			(at 266.7 160.0962 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "104031-0811"
+			(at 266.7 195.707 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Card:microSD_HC_Molex_104031-0811"
+			(at 267.97 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=&productname=&series=DM3&documenttype=Catalog&lang=en&documentid=D49662_en"
+			(at 267.97 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Micro SD Card Socket with two card detection pins"
+			(at 267.97 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a188e597-7446-42a9-8b5a-4758730fbe49")
+		)
+		(pin "2"
+			(uuid "36ac69f4-c16f-4714-bf83-0354893250bf")
+		)
+		(pin "3"
+			(uuid "1ded5501-5f44-4569-8fa5-c71d99dcfbe9")
+		)
+		(pin "4"
+			(uuid "4566fa17-b1b7-4652-8dcb-9f11853b625d")
+		)
+		(pin "5"
+			(uuid "caaa333a-6c25-457e-b738-0fdc06aeb3ab")
+		)
+		(pin "6"
+			(uuid "f95aaa72-1d2a-41c3-862e-e5b76523be1f")
+		)
+		(pin "7"
+			(uuid "a46af6e4-71b9-4a7a-8b19-6ad13d1c5852")
+		)
+		(pin "8"
+			(uuid "2a31eb8e-3f6f-4a66-abec-395bc1e489af")
+		)
+		(pin "9"
+			(uuid "1bd0fc3d-d2e5-46de-99ee-d3f91d145057")
+		)
+		(pin "10"
+			(uuid "4d7329b4-81f9-4067-ab15-d15b0eddfb02")
+		)
+		(pin "SH"
+			(uuid "e330f102-fb49-4fb7-ae7c-2f8298fe47ab")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:USB_A")
 		(at 365.76 123.19 0)
 		(unit 1)
@@ -6644,6 +7904,86 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 214.63 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2c60e6a4-e2eb-4a0d-b80d-0a25e82d645f")
+		(property "Reference" "C13"
+			(at 219.2528 199.7202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10u 10V"
+			(at 221.3356 201.5998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 214.63 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 214.63 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e996ce25-e65a-4477-a2ea-554e368a9f0d")
+		)
+		(pin "2"
+			(uuid "c251a7c3-7fc8-425a-b13d-14dbb4fa1258")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -6971,6 +8311,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 232.41 187.96 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "34c5bfcb-576b-46b3-a2dc-8ae28244b142")
+		(property "Reference" "#PWR52"
+			(at 232.41 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 227.4062 187.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 232.41 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 232.41 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 232.41 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "28501444-bbea-4b49-a304-bec89b9f9585")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 231.14 119.38 90)
 		(unit 1)
@@ -7201,6 +8619,84 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 320.04 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "468b1f2c-e923-4f92-b47e-dfc1d0760bc2")
+		(property "Reference" "#PWR44"
+			(at 320.04 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 320.04 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.04 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 320.04 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "382947f8-7b2f-4bcb-8ca2-4afed32cf076")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR44")
 					(unit 1)
 				)
 			)
@@ -7442,6 +8938,162 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 290.83 190.5 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4e97e3c8-c6a6-4751-9805-e84013f02fa9")
+		(property "Reference" "#PWR53"
+			(at 290.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 295.8338 190.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 290.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 290.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 290.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e1b7a42-425d-49e6-95ad-5f985a524764")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR53")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 214.63 194.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "502eb9e2-9339-4fc3-b528-c70a5bb5f425")
+		(property "Reference" "#PWR49"
+			(at 214.63 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 214.63 190.373 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 214.63 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 214.63 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a2b010de-76ee-4745-af47-257e1abfa950")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 275.59 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -7597,6 +9249,166 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 337.82 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5f01e577-4a85-4631-b12e-002757703b59")
+		(property "Reference" "R11"
+			(at 343.027 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 342.9 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 337.82 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 337.82 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af6b5ca1-34f0-4598-ab15-49a11410049e")
+		)
+		(pin "2"
+			(uuid "255f4981-e031-4a2d-a9af-0fb2da865951")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 238.76 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "60a99b38-3f53-4c04-8ce9-cf1762c56752")
+		(property "Reference" "C14"
+			(at 243.3828 199.7202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 243.8908 201.5998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 238.76 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 238.76 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3334cf8c-bf05-4dab-ab48-221ab0488bef")
+		)
+		(pin "2"
+			(uuid "35bc104c-9b54-4074-8711-ef7b2be8f788")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 347.98 40.64 270)
 		(unit 1)
@@ -7669,6 +9481,86 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 320.04 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "62475877-664c-45c1-b75b-05125e315a31")
+		(property "Reference" "R10"
+			(at 325.247 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 325.12 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 320.04 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 320.04 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "003acc17-307e-4c7d-bffe-3808b4dcef7f")
+		)
+		(pin "2"
+			(uuid "ea384e51-f112-4775-81dd-559bcbf2a046")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -7827,6 +9719,244 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 302.26 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "68f59974-402d-45ae-87e9-f6e391adf395")
+		(property "Reference" "R9"
+			(at 306.8828 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 307.34 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 302.26 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 302.26 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ece6d64e-88c5-4096-9242-84a49f172dc0")
+		)
+		(pin "2"
+			(uuid "52721c2d-5bb9-49b5-bf99-13d6ca949225")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 210.82 176.53 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69a8b1d5-59bc-48d5-88d7-c828b417c8b0")
+		(property "Reference" "R8"
+			(at 210.82 174.3202 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 210.82 178.943 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 210.82 176.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 176.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 210.82 176.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "76495fe6-d0d5-41fb-974e-b40955b93b47")
+		)
+		(pin "2"
+			(uuid "d4e89fb9-ada5-4397-aed3-d10e8d95e317")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 214.63 207.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6a629fe2-6940-4727-bc5d-847cb4d77312")
+		(property "Reference" "#PWR54"
+			(at 214.63 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 214.63 210.947 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 214.63 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 214.63 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5af88c08-e51e-47b8-a9a0-a1a80dc6c302")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR54")
 					(unit 1)
 				)
 			)
@@ -8711,6 +10841,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 355.6 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "826655b9-98bc-484f-aee0-3866e194c61a")
+		(property "Reference" "#PWR46"
+			(at 355.6 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 355.6 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 355.6 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 355.6 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "55346b92-8686-41b4-a442-efc218ddd3cb")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 307.34 83.82 0)
 		(unit 1)
@@ -8785,6 +10993,84 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 242.57 175.26 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8991bf49-64b9-4b6e-8051-8f9230de9173")
+		(property "Reference" "#PWR42"
+			(at 242.57 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 236.982 175.26 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 242.57 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 242.57 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 242.57 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f30c7bfa-a905-46d4-aa31-ba3290810219")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR42")
 					(unit 1)
 				)
 			)
@@ -9520,6 +11806,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 234.95 180.34 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "955d1a0a-87fe-4d9c-ac5c-bcd9f70c182f")
+		(property "Reference" "#PWR51"
+			(at 234.95 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 229.9462 180.34 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.95 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 234.95 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af9a947a-c55a-45a8-a133-5be23ee6436c")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 149.86 24.13 0)
 		(unit 1)
@@ -9754,6 +12118,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 373.38 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a9007e4c-2726-4449-868f-406c4002a3dd")
+		(property "Reference" "#PWR47"
+			(at 373.38 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 373.38 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 373.38 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 373.38 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4119c8e3-2fc0-4454-85fd-306d39bf1ba0")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 328.93 90.17 0)
 		(unit 1)
@@ -9826,6 +12268,86 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 373.38 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ae6101bc-4ae1-44b5-b17c-921fa3cb72a3")
+		(property "Reference" "R13"
+			(at 378.587 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 378.46 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 373.38 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 373.38 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "09426991-368e-46e5-90fc-8426ceb273d3")
+		)
+		(pin "2"
+			(uuid "3dfd8b2a-591b-42c6-a9c2-1664c66b4b0a")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -9906,6 +12428,86 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b0c823a5-a4af-4db2-afcb-c06cc078ad15")
+		(property "Reference" "R12"
+			(at 360.807 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 360.68 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cce7011d-248c-49a0-8122-451b4dc2b40f")
+		)
+		(pin "2"
+			(uuid "08ff513e-d34c-487c-bcbb-b6173776a243")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -10226,6 +12828,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 302.26 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "be4a74ce-f2d7-4f3b-9f60-1e951b30903c")
+		(property "Reference" "#PWR43"
+			(at 302.26 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 302.26 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 302.26 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 302.26 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "98d3b4fb-cd99-4e4e-a8fc-2e956cf071c4")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 252.73 46.99 0)
 		(unit 1)
@@ -10378,6 +13058,84 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 391.16 168.91 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c113fd55-e41c-4531-a5d3-163afe582914")
+		(property "Reference" "#PWR48"
+			(at 391.16 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 391.16 164.973 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 391.16 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 391.16 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2505013c-9a6e-4cda-a6b2-28197c6b4dca")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "#PWR48")
 					(unit 1)
 				)
 			)
@@ -11037,6 +13795,86 @@
 			(project "s31"
 				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
 					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 391.16 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e986cc28-e288-496f-a3ca-53502a7715c5")
+		(property "Reference" "R14"
+			(at 396.367 174.3202 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 396.24 176.1998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 391.16 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 391.16 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b1ee0953-b1fc-4968-9de7-7c6c186bc1fc")
+		)
+		(pin "2"
+			(uuid "7aac3b85-4e95-4554-9311-2b8962ea7967")
+		)
+		(instances
+			(project "s31"
+				(path "/d74b091f-70a6-48ba-a588-c6d094ad7d3a"
+					(reference "R14")
 					(unit 1)
 				)
 			)

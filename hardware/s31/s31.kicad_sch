@@ -5764,6 +5764,97 @@
 			(embedded_fonts no)
 		)
 	)
+	(rectangle
+		(start 191 152)
+		(end 405 222)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "60fde356-bba4-4a71-9593-c26f2ac29d4a")
+	)
+	(rectangle
+		(start 191 224)
+		(end 405 252)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "7790a183-41ee-4809-a1ee-d0b62ed74d50")
+	)
+	(rectangle
+		(start 191 59)
+		(end 405 150)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "bf0e7fee-ac33-4d99-9496-f8d0a68b75b2")
+	)
+	(rectangle
+		(start 16 152)
+		(end 189 206)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d3e9171e-b2f8-4be9-bc25-106273b3f07e")
+	)
+	(rectangle
+		(start 191 14)
+		(end 405 57)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d70aa5d1-bed9-4f08-82c8-c6d05f468d52")
+	)
+	(rectangle
+		(start 16 209)
+		(end 189 273)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ed827ae2-4c99-417c-b744-114677826ecc")
+	)
+	(rectangle
+		(start 16 14)
+		(end 189 150)
+		(stroke
+			(width 0.22)
+			(type default)
+			(color 167 185 190 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f164bf24-97ce-4e32-a055-0166129aa5b3")
+	)
 	(text "05    MICROSD   |   SLOT 1   /   1-BIT"
 		(exclude_from_sim no)
 		(at 195.58 154.94 0)
@@ -11539,7 +11630,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
+		(property "Footprint" "S31:JST_PH_2P_PTH_0825"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -11550,7 +11641,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -11562,6 +11653,17 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 170.18 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-PH-K-S(LF)(SN)"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -19636,13 +19738,6 @@
 			)
 		)
 	)
-	(rectangle (start 16 14)(end 189 150)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "f164bf24-97ce-4e32-a055-0166129aa5b3"))
-	(rectangle (start 191 14)(end 405 57)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "d70aa5d1-bed9-4f08-82c8-c6d05f468d52"))
-	(rectangle (start 191 59)(end 405 150)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "bf0e7fee-ac33-4d99-9496-f8d0a68b75b2"))
-	(rectangle (start 16 152)(end 189 206)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "d3e9171e-b2f8-4be9-bc25-106273b3f07e"))
-	(rectangle (start 191 152)(end 405 222)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "60fde356-bba4-4a71-9593-c26f2ac29d4a"))
-	(rectangle (start 16 209)(end 189 273)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "ed827ae2-4c99-417c-b744-114677826ecc"))
-	(rectangle (start 191 224)(end 405 252)(stroke (width 0.22)(type default)(color 167 185 190 1))(fill (type none))(uuid "7790a183-41ee-4809-a1ee-d0b62ed74d50"))
 	(sheet_instances
 		(path "/"
 			(page "1")

@@ -1,0 +1,16 @@
+# KiCad 生成的个人视图、备份、锁文件和缓存
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_pro-bak
+*-backups/
+~*.lck
+~*.kicad_sch
+~*.kicad_pcb
+_autosave-*
+fp-info-cache
+
+# 本机开发环境和可重新生成的检查文件
+__pycache__/
+.venv/
+/build/

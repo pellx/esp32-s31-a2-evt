@@ -7,7 +7,7 @@
 默认在脚本所在目录查找 s31.kicad_pro。仅运行可信包内的三个配套脚本。
 每次新建结果目录，保留日志、摘要和 ERC/DRC JSON，自动清理临时副本。
 退出码 0 通过，1 存在差异或违规，2 缺件或运行失败。逐件读回 STL，比对 48 个 A0 板上包围盒及五个项目包络的哈希与体积。
-不核定实际器件尺寸、干涉、制造文件、手册或实物。
+--release 另核对发行文件完整性。不能证明来源可靠、可制造、机械兼容或实物功能。
 """
 import argparse
 import csv
@@ -38,6 +38,39 @@ DEFAULT_IGNORED = {
     "drc": {"missing_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries",
             "footprint_filters_mismatch", "footprint_type_mismatch"},
 }
+
+
+# A0-WIP 的已发行文件，另加本地 STEP 与板上自定义封装。
+RELEASE_FILES = """README.md ESP32-S31-用户手册-A0-WIP.pdf manual.py
+rebuild-manual.ps1 validation/assembly.md verify_bundle.py""".split()
+FAB_FILES = """README.md s31-B_Cu.gbl s31-B_Mask.gbs s31-B_Paste.gbp s31-B_Silkscreen.gbo
+s31-Edge_Cuts.gm1 s31-F_Cu.gtl s31-F_Mask.gts s31-F_Paste.gtp s31-F_Silkscreen.gto
+s31-NPTH.drl s31-PTH.drl s31-job.gbrjob""".split()
+
+
+def verify_release(root, summary):
+    """只校验约定的发行文件。不会把清单里的任意路径作为读文件的指令。"""
+    expected = set(FILES) | set(RELEASE_FILES)
+    expected.update(f"3dmodels/{ref}.step" for ref in LOCAL)
+    expected.update(f"fabrication-review/{name}" for name in FAB_FILES)
+    manifest = root / "SHA256SUMS.txt"
+    if not manifest.is_file() or root not in manifest.resolve().parents:
+        raise ValueError("缺少发行清单 SHA256SUMS.txt 或其指向包外")
+    hashes = {}
+    for line in manifest.read_text(encoding="utf-8-sig").splitlines():
+        digest, sep, name = line.partition("  ")
+        if not sep or name not in expected or name in hashes or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError(f"无效或重复的发行清单条目 {name!r}")
+        hashes[name] = digest
+    if hashes.keys() != expected:
+        raise ValueError(f"清单缺项 {sorted(expected - hashes.keys())}")
+    for name, digest in hashes.items():
+        path = root / name
+        if not path.is_file() or not path.stat().st_size or root not in path.resolve().parents:
+            raise ValueError(f"发行文件缺失、为空或指向包外 {name}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"发行文件内容已变化 {name}")
+    summary["release_files"] = len(hashes)
 
 
 def read_json(path):
@@ -425,6 +458,9 @@ def inspect_report(path, kind):
 def verify(args, work, output, summary, log):
     root = args.root.resolve()
     issues = summary["issues"]
+    if args.release:
+        verify_release(root, summary)
+        log(f"发行清单核对通过，共 {summary['release_files']} 个文件")
     prepare(root, work, summary)
     log("工程文件和 S31 本地库路径检查通过")
     binary = shutil.which(args.kicad_cli or args.cli or "kicad-cli")
@@ -506,6 +542,7 @@ def main():
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent, help="含 s31.kicad_pro 的目录")
     parser.add_argument("--share", type=Path, help="KiCad 数据目录，含 template、symbols、footprints 和 3dmodels")
     parser.add_argument("--output", type=Path, help="结果父目录，默认使用系统临时目录")
+    parser.add_argument("--release", action="store_true", help="先逐项核对 A0-WIP 发行包 SHA256SUMS.txt")
     args = parser.parse_args()
     if args.cli and args.kicad_cli:
         parser.error("请只传一次 kicad-cli")

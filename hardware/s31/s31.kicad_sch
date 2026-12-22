@@ -18395,7 +18395,7 @@
 				)
 			)
 		)
-		(property "Value" "AP2171W-7"
+		(property "Value" "AP2171WG-7"
 			(at 275.59 81.3562 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18416,7 +18416,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2161.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/AP2171.pdf"
 			(at 275.59 87.63 0)
 			(hide yes)
 			(show_name no)

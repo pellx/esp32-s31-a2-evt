@@ -752,7 +752,7 @@
 				)
 			)
 		)
-		(property "Value" "AP2171W-7"
+		(property "Value" "AP2171WG-7"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "5bd294dc-3cc1-44ca-bc97-4e3406305c77")
@@ -763,7 +763,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2161.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/AP2171.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

@@ -121,7 +121,8 @@
         "track_width": 0.2,
         "via_diameter": 0.6,
         "via_drill": 0.3,
-        "wire_width": 6
+        "wire_width": 6,
+        "tuning_profile": ""
       },
       {
         "bus_width": 12,
@@ -139,7 +140,8 @@
         "track_width": 0.5,
         "via_diameter": 0.8,
         "via_drill": 0.4,
-        "wire_width": 6
+        "wire_width": 6,
+        "tuning_profile": ""
       }
     ],
     "meta": {
@@ -211,6 +213,22 @@
       {
         "netclass": "Power",
         "pattern": "*/GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/HOST_5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SPK+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SPK-"
       }
     ]
   },

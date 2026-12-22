@@ -1,5 +1,5 @@
 """Rebuild the Chinese review manual from KiCad outputs and the current pin table.
-Usage: python manual.py <directory with front.png back.png sch.pdf Ptop.pdf Pbottom.pdf> <output PDF>
+Usage: python manual.py <directory with front.png back.png sch.pdf hx28005.pdf Ptop.pdf Pbottom.pdf> <output PDF>
 Python 3.11, reportlab, pymupdf. Fonts come from Windows. See README.
 """
 import sys, os, csv, io, re
@@ -32,6 +32,7 @@ mem=io.BytesIO()
 c=Canvas(mem,pagesize=(W,H))
 c.setTitle('ESP32-S31 电路板用户手册 · A0-WIP')
 titles=['封面与目录','板面与接口定位','供电与串口下载','USB 主机与麦克风','存储与扬声器','扩展、显示与无线','正面铜层与丝印','背面铜层与丝印','完整原理图','主控引脚 01–21','主控引脚 22–41','主控引脚 42–61','接口 J1–J5','排针 J6–J8','验收记录与故障排查']
+titles += ['鸿讯 28005 模块接线','28005 电容款接口参考原理图']
 def box(x,y,w,h,col):
     c.setFillColor(HexColor(col));c.rect(x,H-y-h,w,h,stroke=0,fill=1)
 def text(x,y,v,size=10,col=ink,font='cn',right=False):
@@ -59,8 +60,8 @@ def page(i,label,tag,desc):
     text(39,108,desc,10.7,muted)
     box(38,124,519,1,line)
     box(38,796,519,.7,line)
-    text(38,818,'工程审查版    /    屏幕未接入，未经实物验证',9,rust,'bd')
-    text(557,818,'S31     •     %02d  /  15'%i,9,muted,'eb',True)
+    text(38,818,'工程审查版    /    28005 模块外接，裸屏插座未装，未经实物验证',9,rust,'bd')
+    text(557,818,'S31     •     %02d  /  17'%i,9,muted,'eb',True)
 def sub(y,v):
     box(38,y-12,4,15,teal);text(50,y,v,14,navy,'bd')
 def note(y,title,msg,h=77):
@@ -98,13 +99,14 @@ for i,(a,b) in enumerate([('A0-WIP','工程审查版'),('64 × 65 mm','双层板
     y=277+i*67
     text(39,y,a,17,white,'eb')
     text(39,y+20,b,10,'#BFDBDF')
-text(39,493,'2026.12.22     /     KiCad 10.0.9     /     01 of 15',10,'#C0D6DB','eb')
+text(39,493,'2026.12.22     /     KiCad 10.0.9     /     01 of 17',10,'#C0D6DB','eb')
 text(38,556,'使用与查图',16,navy,'bd')
 toc=[(2,'板面与接口定位'),(3,'供电与串口下载'),(4,'USB 主机与麦克风'),(5,'存储与扬声器'),(6,'扩展、显示与无线'),(7,'正反面 PCB 图'),(9,'完整原理图'),(10,'主控 61 脚对照'),(13,'接口与排针表'),(15,'验收与故障排查')]
+toc += [(16,'鸿讯 28005 模块接线'),(17,'显示与触摸参考图')]
 for j,(n,v) in enumerate(toc):
-    x=39+263*(j//5); y=585+23*(j%5)
+    x=39+263*(j//6); y=581+20*(j%6)
     text(x,y,'%02d'%n,10,teal,'eb');text(x+33,y,v,11,ink,'bd')
-note(705,'仅供审查，暂不投板','指定电容屏的排线与背光资料未齐，板上没有屏幕插座。功放底盘接法、USB 信号质量及整板实测仍待确认。图中五个器件使用简化机械模型。',88)
+note(705,'仅供审查，暂不投板','外接鸿讯 28005 电容款时按第 16 页逐线连接，禁止同序直插。主板没有裸屏插座。功放底盘接法、USB 信号质量及整板实测仍待确认。图中五个器件使用简化机械模型。',88)
 end()
 
 page(2,'板面与接口定位','BOARD MAP','正面观察时，天线朝上、USB-A 在左、TF 卡口在下。背面图按左右翻转显示。')
@@ -167,12 +169,12 @@ end()
 page(6,'扩展、显示与无线','EXPANSION   /   RADIO','从元件面看，三个排针由左到右依次为 J6、J7、J8。丝印数字表示 GPIO 编号。')
 block(155,'接杜邦线前先核对列与行','各排以顶部方焊盘为 1 脚，首脚为 3.3 V 输出，末脚接地。J6 和 J7 读右侧标记，J8 读左侧标记。J8 起点比其他两排高 13 mm，须按单排计数。GPIO 禁止输入 5 V 或经排针反向供电。')
 table(232,['接口','信号范围','使用提示'],[
-['J6','GPIO2、3、8–11、20–25','8–13 脚可配置 SPI2，详见第 14 页'],
+['J6','GPIO2、3、8–11、20–25','28005 用 8–11 脚接 SPI2，详见第 16 页'],
 ['J7','GPIO12–19、48–51','使用复用功能前先核对固件资源'],
 ['J8','GPIO33、34、42–47、52–57','33、34 涉及 USB 调试，54–57 涉及 JTAG']], [61,192,266],31,10)
-sub(393,'2.8 寸电容触摸屏的接入条件')
-flow(39,418,'指定商品 747310093220 的标题同时列出不同驱动和 SPI 线制。未取得所选电容触摸款的完整规格书，当前板没有 18 针插座、背光驱动或触摸尾插。',510)
-note(475,'不要把 14 针 J6 当作 18 针屏幕接口','先核实发货料号、驱动与 SPI 线制，再按供应商图纸确认 1–18 脚、触点朝向、间距、背光电流及触摸排线。逐项填写工程内的 validation/display-gate.md。',86)
+sub(393,'2.8 寸显示与电容触摸    /    鸿讯 28005')
+flow(39,418,'模块使用 3.3 V、四线 SPI 和 FT6336U 触摸，分辨率为 240 × 320。带触摸外形为 51 × 86 × 7.9 mm。\n按实物选择 ST7789V 或 ILI9341V 初始化程序。模块独立固定，线束避开天线。',510)
+note(475,'模块按第 16 页换序接线，裸屏不能接排针','第 17 页为模块内部参考图。J2 为 18 针显示，J3 为独立 6 针触摸。指定裸屏的排线触点面、间距、厚度、对应插座及背光额定参数仍待核对。主板没有裸屏驱动电路。',86)
 block(601,'Wi-Fi 与天线','模组 PCB 天线向上伸出板边约 6 mm。保持天线周围远离金属外壳、电池、屏框和线束。装壳前后分别测试扫描、连接、吞吐及连续传输下的电源跌落。')
 block(697,'机械约束','H1 与 H4 的头部投影下方有走线或过孔。采用绝缘螺钉和绝缘支柱，头部外径不超过 5.5 mm。先固定板，再插 J6。居中宽 3.5 mm 的插壳按螺钉头投影估算距 H4 约 0.6 mm，KiCad 封装包络名义间距约 0.28 mm，实际线束须试装。')
 end()
@@ -217,7 +219,7 @@ table(146,['检查对象','结果','证据与边界'],[
 ['原理图 ERC','0 错误 / 0 警告','48 件，70 个有效网络，222 个已接端点'],
 ['PCB DRC','0 错误 / 0 警告','0 未连接，0 图板差异，已重铺地铜'],
 ['引脚与装配','静态核对','128 行逐针表，5 个简化模型，须试装'],
-['显示与触摸','缺资料','无 18 针接口，须取得选定款式图纸'],
+['显示与触摸','线表已核对','28005 外接待测，裸屏插座和背光待核'],
 ['电源与 Wi-Fi','待实测','检查峰值、射频、热稳态和掉电恢复'],
 ['USB 主机','待实测','含供电、保护、麦克风、重插及 HID 换插'],
 ['音频与 TF','待确认 / 待测','功放底盘、8 Ω 放音、读写及联合负载']], [116,120,283],29,10.1)
@@ -226,8 +228,23 @@ for i,(a,b) in enumerate([('无法下载','确认 J2 电压和共地，核对板
     y=444+i*41
     text(40,y,a,10.7,teal,'bd')
     flow(149,y,b,400,10.5,16)
-note(614,'检查范围','ERC 和 DRC 只覆盖工程已定义的规则和连接。未接入的屏幕不在检查范围内。未交付已验证固件，未接通实物，不能据此认定整板可生产。',83)
+note(614,'检查范围','主板与模块参考图分别做 ERC。主板 DRC 不覆盖外部跳线。模块图按鸿讯 28005 V1.1 第 3、4 页核对，未提供可生产的转接板。固件、接线和实物均待测试。',83)
 flow(39,726,'资料索引    乐鑫模组规格书 v0.5、Molex SD-104031-001 Rev B2、NS4168 V1.2 / V1.3、AP2171 DS31564。详见 pins.csv、bom.csv 及 validation 目录内的原始资料链接。',508,9.6,16,muted)
+end()
+page(16,'鸿讯 28005 电容模块接线','DISPLAY    /    HARNESS','从模块 J1 的方焊盘 VCC 开始数。主板接 J6，主板 J1 是串口。下表的方向相对主板。')
+with (project/'validation/hx28005/j1-j6.csv').open(encoding='utf-8-sig',newline='') as f:
+    harness=list(csv.reader(f))[1:]
+assert len(harness)==14
+wiring=[]
+for jack,name,pin,net,mode,tip in harness:
+    if pin!='-': assert index['J6',int(pin)][8]==net
+    wiring.append([jack,name,pin,net.replace('/IO','GPIO'),mode,tip])
+table(141,['模块 J1','信号','主板 J6','主板网络','方向','接线说明'],wiring,[56,72,57,80,79,175],24,10.2)
+note(516,'共 13 根线，禁止两排针同序直插','先断电。模块 J1.2 是地，接主板 J6.14。模块 J1.13 与主板 J6.3 均悬空。模块用 3.3 V，禁止接 5 V。模块的独立 SD 排针留空，存储使用主板 J4。',78)
+sub(627,'首次联调')
+flow(39,652,'逐线查短路与极性。先限流，片选置高，背光置低。触摸走 I²C，SCL 和 SDA 各有 10 kΩ 上拉，先核对实装。分别复位显示和触摸，再检查纯色画面、触摸中断和四角坐标。',510)
+flow(39,706,'GPIO2 只驱动模块的 LED 控制端。全亮刷屏时合并测试 Wi-Fi、USB 录音与写卡，记录 3.3 V 跌落和峰值。200 mA 是设计预留，模块手册未给出最大电流。',510)
+text(39,773,'依据    鸿讯电子 28005 V1.1  第 1–5 页    /    仅适用带转接板的 FT6336U 电容款',9.6,teal,'bd')
 end()
 c.save()
 doc=pdf.open(stream=mem.getvalue(),filetype='pdf')
@@ -237,12 +254,16 @@ for i,(fname,rect) in enumerate([('Ptop.pdf',(281,281,467,470)),('Pbottom.pdf',(
 sch=pdf.open(D/'sch.pdf')
 assert len(sch)==1
 doc.insert_pdf(sch,start_at=8)
-doc[8].insert_text((36,20),'09 / 15     /     ESP32-S31    /    A0-WIP    /    SCHEMATIC',fontsize=9,fontname='hebo',color=(0,.35,.38))
+doc[8].insert_text((36,20),'09 / 17     /     ESP32-S31    /    A0-WIP    /    SCHEMATIC',fontsize=9,fontname='hebo',color=(0,.35,.38))
+hx=pdf.open(D/'hx28005.pdf')
+assert len(hx)==1
+doc.insert_pdf(hx)
+doc[16].insert_text((36,18),'17 / 17     /     HONGXUN 28005    /    CAPACITIVE OPTION    /    REFERENCE ONLY',fontsize=9,fontname='hebo',color=(0,.35,.38))
 doc.set_toc([[1,name,i] for i,name in enumerate(titles,1)])
 for j,(n,v) in enumerate(toc):
-    x=39+263*(j//5); y=585+23*(j%5)
+    x=39+263*(j//6); y=581+20*(j%6)
     doc[0].insert_link({'kind':pdf.LINK_GOTO,'from':pdf.Rect(x,y-15,x+225,y+4),'page':n-1,'to':pdf.Point(0,0)})
-assert len(doc)==15
+assert len(doc)==len(titles)==17
 doc.set_metadata({'title':'ESP32-S31 电路板用户手册 · A0-WIP','subject':'工程审查版，禁止直接投板','author':'S31 hardware project'})
 doc.save(out,garbage=4,deflate=True)
 print(out,len(doc))

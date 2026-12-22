@@ -15,6 +15,7 @@ Invoke-S31KiCad pcb render --side bottom --quality high --width 1800 --height 19
 Invoke-S31KiCad pcb export pdf --mode-single --check-zones --no-property-popups --layers "F.Cu,F.Silkscreen,Edge.Cuts" -o "$dir/Ptop.pdf" $pcb
 Invoke-S31KiCad pcb export pdf --mode-single --mirror --check-zones --no-property-popups --layers "B.Cu,B.Silkscreen,Edge.Cuts" -o "$dir/Pbottom.pdf" $pcb
 Invoke-S31KiCad sch export pdf -o "$dir/sch.pdf" $sch
+Invoke-S31KiCad sch export pdf -o "$dir/hx28005.pdf" "$PSScriptRoot/validation/hx28005/hx28005.kicad_sch"
 & $Python "$PSScriptRoot/manual.py" $dir "$dir/S31-A0-WIP.pdf"
 if ($LASTEXITCODE -ne 0) { throw "Manual generation failed" }
 Write-Output "$dir/S31-A0-WIP.pdf"

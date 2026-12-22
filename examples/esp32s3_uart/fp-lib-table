@@ -1,8 +1,0 @@
-(fp_lib_table
-	(version 7)
-	(lib (name "Button_Switch_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Button_Switch_SMD.pretty") (options "") (descr "Buttons and switches, surface mount"))
-	(lib (name "Capacitor_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Capacitor_SMD.pretty") (options "") (descr "Capacitor, surface mount"))
-	(lib (name "Connector_PinHeader_2.54mm") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_PinHeader_2.54mm.pretty") (options "") (descr "Pin headers, 2.54mm pitch"))
-	(lib (name "Resistor_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Resistor_SMD.pretty") (options "") (descr "Resistor footprints, surface mount (SMD)"))
-	(lib (name "ESP32_Example") (type "KiCad") (uri "${KIPRJMOD}/ESP32_Example.pretty") (options "") (descr "ESP32-S3 example board"))
-)

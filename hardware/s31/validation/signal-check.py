@@ -50,6 +50,8 @@ def load_fills(board):
             continue
         for layer in fills:
             if layer in z.GetLayerSet().Seq():
+                if z.NeedRefill():
+                    raise ValueError("GND zone needs refill on " + LAYER[layer])
                 if not z.IsFilled() or not z.HasFilledPolysForLayer(layer):
                     raise ValueError("Unfilled GND zone on " + LAYER[layer])
                 fills[layer].append(z)
@@ -173,15 +175,22 @@ def measure(edges, fills, step):
 
 def returns(board):
     conn = board.GetConnectivity()
-    holes = {tuple(mm(xy(t.GetPosition()))): t for t in board.GetTracks()
-             if isinstance(t, k.PCB_VIA) and t.GetNetname() == "GND"}
+    holes = defaultdict(list)
+    for track in board.GetTracks():
+        if isinstance(track, k.PCB_VIA) and track.GetNetname() == "GND":
+            holes[tuple(mm(xy(track.GetPosition())))].append(track)
+    duplicates = {pos: len(items) for pos, items in holes.items() if len(items) != 1}
+    if duplicates:
+        raise ValueError(f"Duplicate GND via coordinates: {duplicates}")
     result = []
     for pos in RETURNS:
-        t = holes.get(pos)
+        matches = holes.get(pos, [])
+        t = matches[0] if len(matches) == 1 else None
+        connected = {pad_id(x) for x in conn.GetConnectedItems(t) if isinstance(x, k.PAD)} if t is not None else set()
         sides = [LAYER[l] for l in LAYER if t is not None and conn.IsConnectedOnLayer(t, l)]
-        at_j3 = t is not None and any(isinstance(x, k.PAD) and pad_id(x) == "J3.4"
-                                      for x in conn.GetConnectedItems(t))
-        result.append(dict(xy_mm=pos, found=t is not None, layers=sides, to_J3_4=at_j3))
+        result.append(dict(xy_mm=pos, found=t is not None, layers=sides,
+                           to_J3_4="J3.4" in connected,
+                           to_U1_41="U1.41" in connected))
     return result
 
 
@@ -244,8 +253,9 @@ def main():
         print(json.dumps(result, indent=2, allow_nan=False))
     else:
         print_report(result)
-    if any(len(v["layers"]) != 2 or not v["to_J3_4"] for v in result["ground_vias"]):
-        print("Expected S31 GND via missing or disconnected", file=sys.stderr)
+    if any(len(v["layers"]) != 2 or not v["to_J3_4"] or not v["to_U1_41"]
+           for v in result["ground_vias"]):
+        print("Expected S31 GND via missing or disconnected from J3.4/U1.41", file=sys.stderr)
         return 1
     return 0
 

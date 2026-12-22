@@ -27,6 +27,10 @@ def point(pos, layer):
     return pos.x, pos.y, layer
 
 
+def pad_id(pad):
+    return pad.GetParentFootprint().GetReference() + "." + pad.GetNumber()
+
+
 def ordered_path(tracks, pads):
     """Walk one unbranched trace. D1 pads may lie inside a long segment."""
     edges = defaultdict(list)
@@ -112,10 +116,12 @@ def check(board, max_length, max_skew):
         x = 128.42 if net == 'GND' and y == 109.70 else 128.65
         matches = [v for v in vias if isinstance(v, k.PCB_VIA)
                    and point(v.GetPosition(), 0) == (round(x * 1_000_000), round(y * 1_000_000), 0)]
+        connected = {pad_id(p) for p in conn.GetConnectedItems(matches[0]) if isinstance(p, k.PAD)} if len(matches) == 1 else set()
+        ground_ok = net != "GND" or {"J3.4", "U1.41"}.issubset(connected)
         ok = len(matches) == 1 and all(
             matches[0].IsOnLayer(layer) and conn.IsConnectedOnLayer(matches[0], layer)
             for layer in LAYERS
-        )
+        ) and ground_ok
         print(f"  {net} via ({x:.2f}, {y:.2f}) mm  {'OK' if ok else 'FAIL'}")
         require(ok, f"{net} via at ({x:.2f}, {y:.2f}) missing, duplicated or not connected on both layers")
 

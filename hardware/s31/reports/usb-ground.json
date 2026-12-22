@@ -416,7 +416,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     },
     {
       "xy_mm": [
@@ -428,7 +429,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     },
     {
       "xy_mm": [
@@ -440,7 +442,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     },
     {
       "xy_mm": [
@@ -452,7 +455,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     },
     {
       "xy_mm": [
@@ -464,7 +468,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     },
     {
       "xy_mm": [
@@ -476,7 +481,8 @@
         "F.Cu",
         "B.Cu"
       ],
-      "to_J3_4": true
+      "to_J3_4": true,
+      "to_U1_41": true
     }
   ]
 }

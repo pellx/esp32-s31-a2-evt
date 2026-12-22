@@ -517,8 +517,24 @@ def verify(args, work, output, summary, log):
             log("USB 地铜报告对应相同 PCB 文本，换行符不同")
         else:
             issues.append("USB 地铜分析报告与 PCB 文件 SHA-256 不符")
-    if not (work / "reports/usb.txt").read_text(encoding="utf-8-sig").strip().endswith("\nPASS"):
+    saved_usb = (work / "reports/usb.txt").read_text(encoding="utf-8-sig").strip()
+    if not saved_usb.endswith("\nPASS"):
         issues.append("reports/usb.txt 未通过")
+    ki_python = cli.with_name("python.exe")
+    if not ki_python.is_file():
+        issues.append(f"找不到 KiCad Python {ki_python}")
+    else:
+        _, live_usb = run(ki_python, "-B", "-X", "utf8",
+                          "validation/usb_check.py", "s31.kicad_pcb")
+        if live_usb.splitlines()[1:] != saved_usb.splitlines()[1:]:
+            issues.append("validation/usb_check.py 实跑结果与 reports/usb.txt 不一致")
+        _, live_signal = run(ki_python, "-B", "-X", "utf8",
+                             "validation/signal-check.py", "s31.kicad_pcb", "--json")
+        try:
+            if json.loads(live_signal) != read_json(work / "reports/usb-ground.json"):
+                issues.append("validation/signal-check.py 实跑 JSON 与 reports/usb-ground.json 不一致")
+        except (json.JSONDecodeError, UnicodeError) as exc:
+            issues.append(f"validation/signal-check.py 输出不是有效 JSON: {exc}")
     run(cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", "net.xml", "s31.kicad_sch")
     parts = compare_xml(work, summary, log)
     # -I 隔离用户路径和 PYTHONOPTIMIZE，确保配套脚本的 assert 实际执行。

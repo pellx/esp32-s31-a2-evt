@@ -5855,6 +5855,17 @@
 		)
 		(uuid "f164bf24-97ce-4e32-a055-0166129aa5b3")
 	)
+	(text "J1.3  CS     J6.11"
+		(exclude_from_sim no)
+		(at 299.72 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f01acb3-813e-4e01-ab0c-6b9a8f7833a3")
+	)
 	(text "05    MICROSD   |   SLOT 1   /   1-BIT"
 		(exclude_from_sim no)
 		(at 195.58 154.94 0)
@@ -5879,6 +5890,28 @@
 		)
 		(uuid "20b9c4af-f4ee-40ba-aaaf-43aa469bcdf9")
 	)
+	(text "J1.6  MOSI   J6.9"
+		(exclude_from_sim no)
+		(at 334.01 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "25e7b9ea-1921-44ea-8e5a-733149952f27")
+	)
+	(text "13 jumpers only. Do not mate 1:1. J1 here is on the LCD module."
+		(exclude_from_sim no)
+		(at 204.47 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "288fbfaa-c74c-4bb0-9a57-3321521e9093")
+	)
 	(text "03    USB HOST   |   J3   TYPE A   /   5 V OUT"
 		(exclude_from_sim no)
 		(at 195.58 62.23 0)
@@ -5891,6 +5924,28 @@
 			(justify left bottom)
 		)
 		(uuid "2aac470c-3965-425c-b031-4a14373e96f9")
+	)
+	(text "J1.12  SDA     J6.5"
+		(exclude_from_sim no)
+		(at 368.3 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3066e26d-91e7-417c-a01a-3947f36ed1f1")
+	)
+	(text "J1.11  TP_RST  J6.6"
+		(exclude_from_sim no)
+		(at 368.3 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31eb31e0-dcc6-4b67-aa75-3dfc870e850d")
 	)
 	(text "IO4 = VBUS EN     IO5 = FAULT (active low)     NO BACKFEED"
 		(exclude_from_sim no)
@@ -5914,6 +5969,17 @@
 		)
 		(uuid "39463f18-8158-411f-9312-3f064d76bdd4")
 	)
+	(text "J1.5  DC     J6.12"
+		(exclude_from_sim no)
+		(at 299.72 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3bb533af-5022-4eef-9848-8f0bef725b11")
+	)
 	(text "04    I2S AUDIO   |   8 OHM BTL"
 		(exclude_from_sim no)
 		(at 21.59 154.94 0)
@@ -5926,6 +5992,28 @@
 			(justify left bottom)
 		)
 		(uuid "573cb1f9-f230-4ef1-a0df-eaeb4d6da760")
+	)
+	(text "J1.7  SCK    J6.8"
+		(exclude_from_sim no)
+		(at 334.01 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d6f6a94-17a4-4c17-8c9d-1b85beb6ba2a")
+	)
+	(text "J1.4  RESET  J6.13"
+		(exclude_from_sim no)
+		(at 299.72 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d9ffb44-3a76-49fe-91e0-c55e293cadf9")
 	)
 	(text "01    MCU  /  RESET  /  UART0"
 		(exclude_from_sim no)
@@ -5997,6 +6085,17 @@
 		)
 		(uuid "9c1f67a7-dc80-4b9b-987d-3e418e1c7d9c")
 	)
+	(text "J1.9  MISO   J6.10"
+		(exclude_from_sim no)
+		(at 334.01 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a0a9c00a-b87d-4d51-8210-226773270287")
+	)
 	(text "J6 is a GPIO header. No display FPC or backlight circuit is fitted."
 		(exclude_from_sim no)
 		(at 204.47 238.76 0)
@@ -6007,6 +6106,72 @@
 			(justify left bottom)
 		)
 		(uuid "b11762cc-7ef4-44f0-bc5f-ac5ccbb5939c")
+	)
+	(text "07    HONGXUN 28005   /   FT6336U    |    MODULE J1 TO BOARD J6"
+		(exclude_from_sim no)
+		(at 299.72 229.87 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5769c21-aeab-4136-b93e-65ea31f1d5f9")
+	)
+	(text "J1.8  LED    J6.2"
+		(exclude_from_sim no)
+		(at 334.01 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8d5093b-a367-4cfc-8fc8-c7cc0fc6dd0d")
+	)
+	(text "J1.14  INT     J6.7"
+		(exclude_from_sim no)
+		(at 368.3 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0755bcf-1273-4390-b3a2-ad0cca16db57")
+	)
+	(text "J1.1  +3V3   J6.1"
+		(exclude_from_sim no)
+		(at 299.72 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf0074fc-117b-47a8-be06-d6822acddb4c")
+	)
+	(text "J6.3   SPARE   OPEN"
+		(exclude_from_sim no)
+		(at 368.3 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc978841-ae38-439d-91a2-4b482762d94c")
+	)
+	(text "J1.13  NC      OPEN"
+		(exclude_from_sim no)
+		(at 368.3 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dcf38838-ad4c-4151-89f3-c6c903fda3dc")
 	)
 	(text "A0-WIP    /    ENGINEERING REVIEW ONLY"
 		(exclude_from_sim no)
@@ -6033,6 +6198,28 @@
 			(justify left bottom)
 		)
 		(uuid "efa2b5d9-47aa-4130-bbb3-986d4847d115")
+	)
+	(text "J1.2  GND    J6.14"
+		(exclude_from_sim no)
+		(at 299.72 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f4fc9e3f-cda7-4baa-bd53-2ccb499cd4a6")
+	)
+	(text "J1.10 SCL    J6.4"
+		(exclude_from_sim no)
+		(at 334.01 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fabaf9ed-49a3-4020-ac8a-7037e00e1cab")
 	)
 	(junction
 		(at 273.05 38.1)

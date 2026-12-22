@@ -1,0 +1,18 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d74b091f-70a6-48ba-a588-c6d094ad7d3a")
+	(paper "A4")
+	(title_block
+		(title "ESP32-S31 / Wi-Fi, TFT, audio & USB host")
+		(date "2026-12-22")
+		(rev "A0-WIP")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

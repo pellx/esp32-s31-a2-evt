@@ -11,4 +11,5 @@
 	(lib (name "Package_SO") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_SO.pretty") (options "") (descr "Small Outline Integrated Circuits (SOIC, SSOP, xSOP, xSO)"))
 	(lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_TO_SOT_SMD.pretty") (options "") (descr "Surface mount transistor packages"))
 	(lib (name "Resistor_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Resistor_SMD.pretty") (options "") (descr "Resistor footprints, surface mount (SMD)"))
+	(lib (name "Connector_FFC-FPC") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_FFC-FPC.pretty") (options "") (descr "A1 display"))
 )

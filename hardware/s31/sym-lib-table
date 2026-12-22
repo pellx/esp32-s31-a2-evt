@@ -9,4 +9,5 @@
 	(lib (name "Regulator_Switching") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym") (options "") (descr "Switch-mode regulators"))
 	(lib (name "Switch") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym") (options "") (descr "Switch symbols"))
 	(lib (name "power") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/power.kicad_sym") (options "") (descr "Power symbols, special power flags"))
+	(lib (name "Transistor_FET") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym") (options "") (descr "A1 display"))
 )

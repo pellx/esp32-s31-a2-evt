@@ -9,19 +9,22 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 EXPECTED = '''
-+3V3 C1.1 C13.1 C14.1 C15.1 C16.1 C2.1 C7.1 C8.1 J4.4 J6.1 J7.1 J8.1 L1.2 R1.1 R10.1 R11.1 R12.1 R13.1 R14.1 R16.1 R2.1 R5.1 R9.1 U1.2 U2.1 U4.6
++3V3 C1.1 C13.1 C14.1 C15.1 C16.1 C17.1 C18.1 C19.1 C2.1 C7.1 C8.1 J10.1 J4.4 J6.1 J7.1 J8.1 J9.10 J9.9 L1.2 R1.1 R10.1 R11.1 R12.1 R13.1 R14.1 R16.1 R17.1 R18.1 R2.1 R25.1 R28.1 R29.1 R5.1 R9.1 U1.2 U2.1 U4.6
 +5V C10.1 C4.1 C5.1 C9.1 J2.1 U2.2 U2.3 U3.5
 AMP_EN R15.1 U1.11 U4.1
+BL_D Q1.3 R21.2 R22.2 R23.2 R24.2
+BL_G Q1.1 R19.2 R20.1
 BOOT R2.2 SW2.1 U1.27
 BST C6.1 U2.6
+CD_SW J4.9 R26.2
 EN C3.1 R1.2 SW1.1 U1.3
-GND C1.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C2.2 C3.2 C4.2 C5.2 C7.2 C8.2 C9.2 D1.2 J1.3 J2.2 J3.4 J3.SH J4.10 J4.6 J4.SH J6.14 J7.14 J8.16 R15.2 R4.2 SW1.2 SW2.2 U1.1 U1.40 U1.41 U2.4 U3.2 U4.7 U4.9
+GND C1.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C2.2 C3.2 C4.2 C5.2 C7.2 C8.2 C9.2 D1.2 J1.3 J10.6 J2.2 J3.4 J3.SH J4.10 J4.6 J4.SH J6.14 J7.14 J8.16 J9.1 J9.8 Q1.2 R15.2 R20.2 R4.2 SW1.2 SW2.2 U1.1 U1.40 U1.41 U2.4 U3.2 U4.7 U4.9
 HOST_5V C11.1 C12.1 D1.5 J3.1 U3.1
 I2S_BCK U1.9 U4.3
 I2S_DO U1.8 U4.4
 I2S_WS U1.10 U4.2
-IO10 J6.6 U1.44
-IO11 J6.7 U1.45
+IO10 J10.5 J6.6 R28.2 U1.44
+IO11 J10.4 J6.7 U1.45
 IO12 J7.2 U1.46
 IO13 J7.3 U1.47
 IO14 J7.4 U1.48
@@ -30,13 +33,13 @@ IO16 J7.6 U1.50
 IO17 J7.7 U1.51
 IO18 J7.8 U1.52
 IO19 J7.9 U1.53
-IO2 J6.2 U1.4
-IO20 J6.8 U1.15
-IO21 J6.9 U1.16
-IO22 J6.10 U1.17
-IO23 J6.11 U1.18
-IO24 J6.12 U1.19
-IO25 J6.13 U1.20
+IO2 J6.2 R19.1 U1.4
+IO20 J6.8 J9.3 R27.2
+IO21 J6.9 J9.6 U1.16
+IO22 J6.10 J9.7 U1.17
+IO23 J6.11 J9.5 R25.2 U1.18
+IO24 J6.12 J9.4 U1.19
+IO25 J6.13 J9.2 R29.2 U1.20
 IO3 J6.3 U1.5
 IO33 J8.2 U1.13
 IO34 J8.3 U1.14
@@ -56,12 +59,17 @@ IO54 J8.12 U1.34
 IO55 J8.13 U1.35
 IO56 J8.14 U1.38
 IO57 J8.15 U1.39
-IO8 J6.4 U1.42
-IO9 J6.5 U1.43
+IO8 J10.3 J6.4 R18.2 U1.42
+IO9 J10.2 J6.5 R17.2 U1.43
 JTAG_SEL R16.2 U1.22
+K1 J9.11 R21.1
+K2 J9.12 R22.1
+K3 J9.13 R23.1
+K4 J9.14 R24.1
+LCD_CK0 R27.1 U1.15
 PHY_D+ R7.1 U1.55
 PHY_D- R6.1 U1.54
-SD_CD_N J4.9 R14.2 U1.23
+SD_CD_N R14.2 R26.1 U1.23
 SD_CK0 R8.1 U1.24
 SD_CLK J4.5 R8.2
 SD_CMD J4.3 R13.2 U1.25
@@ -80,7 +88,7 @@ USB_D- D1.1 D1.6 J3.2 R6.2
 USB_EN R4.1 U1.6 U3.4
 USB_OC_N R5.2 U1.7 U3.3
 '''
-NC = set('U1.21 U1.26'.split())
+NC = set('U1.21 U1.26 J9.15 J9.16 J9.17 J9.18'.split())
 
 
 def check(filename):
@@ -105,10 +113,18 @@ def check(filename):
     assert components['U1'].findtext('value') == 'ESP32-S31-WROOM-1-N16R16V'
     assert components['J4'].findtext('value') == '104031-0811'
     assert components['R3'].findtext('value') == '0R'
+    for ref, value in dict(Q1="AO3400A", R17="4k7", R18="4k7", R19="1k", R20="10k",
+                           R25="10k", R26="1k", R27="22R", R28="10k", R29="10k").items():
+        assert components[ref].findtext("value") == value, ref
+    for ref, count in (("J9", 18), ("J10", 6)):
+        assert components[ref].findtext("footprint") == (
+            f"Connector_FFC-FPC:Hirose_FH12-{count}S-0.5SH_1x{count:02d}-1MP_P0.50mm_Horizontal")
     for ref, part in components.items():
         fp = part.findtext('footprint')
         assert fp, ref
-        if ref.startswith('R') or part.findtext('value').startswith('100n'):
+        if ref in {"R21", "R22", "R23", "R24"}:
+            assert fp == "Resistor_SMD:R_0805_2012Metric" and part.findtext("value") == "150R", ref
+        elif ref.startswith('R') or part.findtext('value').startswith('100n'):
             assert '0402_1005Metric' in fp, ref
     print(len(components), 'components,', len(actual), 'nets,',
           sum(map(len, actual.values())), 'endpoints,', len(nc), 'NCs OK')

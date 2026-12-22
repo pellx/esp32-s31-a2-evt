@@ -21,21 +21,29 @@ CHECKS = {
            "限流、驱动及调光方式", "图号 / 页码"),
     "复核结论": ("遗留事项及处理结果",),
 }
+# 仅对明确标为图号或料号的复合编号保留前缀，如“图号 TBD-128”。
+DRAWING_PREFIX = re.compile(
+    r"(?:图号|料号|图|型号|DWG\.?|P/N)\s*[:：]?\s*(?:J6|TBD)(?=-[0-9])", re.I)
+
+
+# 限定英文标记的边界，使其紧邻中文时也能匹配，长料号内的片段除外。
 UNRESOLVED = re.compile(
+    r"待\s*(?:厂商|厂家|供应商|原厂|卖家)\s*(?:确认|核实|提供|回复)|"
     r"_{2,}|[?？]|待(?:核|查|定|补|填|确认|提供|验证|完善)|未知|不详|未(?:知|核|定|填|确认|提供|解决)"
-    r"|\b(?:TBD|TODO|TBC|UNKNOWN|N/?A|TBA|FIXME)\b", re.I)
+    r"|(?a:\b(?:TBD|TODO|TBC|UNKNOWN|N/?A|TBA|FIXME)\b)", re.I)
 
 
 def missing(value):
     value = value.strip(" \t" + chr(96) + "*")
     return (not re.search(r"[a-zA-Z0-9\u3400-\u9fff]", value)
             or value in {"待", "空", "略", "同上", "见上"}
-            or bool(UNRESOLVED.search(value)))
+            or bool(UNRESOLVED.search(DRAWING_PREFIX.sub("", value))))
 
 
 def citation(value):
     """定位到图号或页码。商品号、板侧排针和笼统的资料名称不能作为脚位证据。"""
-    if missing(value) or re.search(r"淘宝|taobao|e\.tb\.cn|\bJ6\b|" + ITEM, value, re.I):
+    if missing(value) or re.search(r"淘宝|taobao|e\.tb\.cn|(?a:\bJ6\b)|" + ITEM,
+                                   DRAWING_PREFIX.sub("", value), re.I):
         return False
     return bool(re.search(r"\d|第[一二三四五六七八九十百]+页", value))
 

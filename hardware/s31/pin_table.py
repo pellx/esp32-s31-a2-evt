@@ -125,7 +125,7 @@ def module_info(pin):
         signal, direction, note = f"GPIO{gpio}", "双向可配置", "引出供扩展，避免外部驱动冲突"
         if gpio in SPI2:
             signal += " / SPI2_" + SPI2[gpio]
-            note = "SPI2 候选复用，尚未接入显示屏"
+            note = "外接鸿讯 28005 时，GPIO20–23 用 SPI2，24/25 作普通控制脚"
         elif gpio in JTAG:
             signal += " / " + JTAG[gpio]
             note = "使用引脚 JTAG 时保留，选择受 eFuse 和 GPIO37 影响"
@@ -198,6 +198,11 @@ def make_rows(root):
     components, symbols, nets, at = index(root)
     sheets = {s.get("name"): s.get("number") for s in root.findall("design/sheet")}
     rows = []
+    harness = Path(__file__).resolve().parent / "validation/hx28005/j1-j6.csv"
+    with harness.open(encoding="utf-8-sig", newline="") as stream:
+        display = {r[2]: r for r in list(csv.reader(stream, strict=True))[1:] if r[2] != "-"}
+    if set(display) != {str(i) for i in range(1, 15) if i != 3}:
+        raise ValueError("28005 应使用除 J6.3 外的 13 根线")
     for ref, (port, _) in PORTS.items():
         comp = components[ref]
         sheet = comp.find("sheetpath")
@@ -217,7 +222,15 @@ def make_rows(root):
             signal, direction, voltage, note, source = port_info(
                 ref, pin, symbols[key], net, module_pin)
             if ref == "J6":
-                note += "。实验排针，不能直插 18 针屏"
+                note += "。禁止直插屏幕或同序线"
+                if pin == "3":
+                    note += "。接 28005 时此脚空置"
+                else:
+                    jack, name, _, expected, mode, _ = display[pin]
+                    if expected != net:
+                        raise ValueError(f"J6.{pin} 网络与 28005 线表不符")
+                    note += f"。外接 28005 电容款 J1.{jack} {name}，主板{mode}"
+                source = (source + "，" if source else "") + "鸿讯 28005 V1.1 第3、4页及本项目线表"
             if ref == "J4":
                 note += "。已按 Molex SD-104031-001 Rev B2 复核焊盘几何、脚号、方向和检测开关，卡口朝下，插拔待实测"
             status = "网表已连接" if peers else "NC"

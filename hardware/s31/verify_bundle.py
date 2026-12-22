@@ -32,6 +32,8 @@ FILES = """s31.kicad_pro s31.kicad_sch s31.kicad_pcb s31.kicad_dru
 sym-lib-table fp-lib-table S31.kicad_sym check_module.py check_nets.py pin_table.py pins.csv
 bom.csv reports/s31.xml reports/erc.json reports/drc.json reports/usb-ground.json reports/usb.txt
 validation/audio-tf-tests.md validation/check_display.py validation/display-gate.md
+validation/hx28005/j1-j6.csv validation/hx28005/sym-lib-table
+validation/hx28005/hx28005.kicad_sch validation/hx28005/hx28005.kicad_pro
 validation/host-tests.md validation/signal-check.py validation/usb_check.py
 3dmodels/README.md S31.pretty/JST_PH_2P_PTH_0825.kicad_mod
 S31.pretty/ESP32-S31-WROOM-1.kicad_mod S31.pretty/USB_A_67643_Edge.kicad_mod""".split()
@@ -489,9 +491,9 @@ def check_models(work, parts, env, cli, run, summary, log):
     log(f"3D 通过，逐件读回 {len(models)} 个模型，含 {len(LOCAL)} 个项目包络和 3 个本地封装绑定")
 
 
-def inspect_report(path, kind):
+def inspect_report(path, kind, project="s31"):
     data = read_json(path)
-    source = "s31.kicad_sch" if kind == "erc" else "s31.kicad_pcb"
+    source = project + (".kicad_sch" if kind == "erc" else ".kicad_pcb")
     if Path(data["source"]).name != source:
         raise ValueError(f"{path.name} 来源不符")
     if not {"error", "warning", "exclusion"}.issubset(data["included_severities"]):
@@ -604,6 +606,18 @@ def verify(args, work, output, summary, log):
         log("逐针表与实时 XML 一致，128 脚、GPIO37、U3、J6 均通过")
     except ValueError as exc:
         issues.append(str(exc))
+    ref = "validation/hx28005/hx28005.kicad_sch"
+    rpt = output / "hx28005-erc.json"
+    run(cli, "sch", "erc", "--format", "json", "--severity-all", "--exit-code-violations",
+        "-o", rpt, ref)
+    summary["hx28005_erc"] = inspect_report(rpt, "erc", "hx28005")
+    if (any(summary["hx28005_erc"]["counts"].values())
+            or set(summary["hx28005_erc"]["ignored"]) - DEFAULT_IGNORED["erc"]
+            or read_json(work / "validation/hx28005/hx28005.kicad_pro").get("erc", {}).get("erc_exclusions")):
+        issues.append("28005 参考图 ERC 有违规或额外豁免")
+    run(cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", "hx28005.xml", ref)
+    run(sys.executable, "-I", "-B", "-X", "utf8", "validation/check_display.py",
+        "--module", "--reference-xml", "hx28005.xml")
     check_models(work, parts, env, cli, run, summary, log)
 
 

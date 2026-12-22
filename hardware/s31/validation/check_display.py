@@ -1,10 +1,12 @@
-"""只读检查 display-gate.md 的资料完整性。只使用 Python 标准库。"""
+"""默认检查裸屏资料。--module 另核对 28005 电容模块的错序线表。"""
 
 import argparse
 from collections import Counter
 from pathlib import Path
 import re
 import sys
+import csv
+import xml.etree.ElementTree as ET
 
 
 DEFAULT_FILE = Path(__file__).resolve().parent / "display-gate.md"
@@ -144,11 +146,73 @@ def review(text):
     return issues
 
 
+def validate_reference(filename):
+    root=ET.parse(filename)
+    values={c.get("ref"):c.findtext("value") for c in root.findall("components/comp")}
+    expected={"J1":"HOST 14P","J2":"TFT 18P","J3":"CTP 6P","Q1":"S8050 (J3Y)","R1":"1k","R2":"10k","R4":"10k","R5":"10k","R6":"4R33"}
+    if values!=expected:
+        raise ValueError(f"28005 parts: {values}")
+    expected_nets=[
+        "J1.1 J2.9 J2.10 J3.1 R4.1 R5.1","J1.2 J2.1 J2.8 J3.6 Q1.2 R2.2",
+        "J1.3 J2.5","J1.4 J2.2","J1.5 J2.4","J1.6 J2.6","J1.7 J2.3",
+        "J1.8 R1.1","J1.9 J2.7","J1.10 J3.3 R5.2","J1.11 J3.5",
+        "J1.12 J3.2 R4.2","J1.13","J1.14 J3.4","J2.11 J2.12 J2.13 J2.14 R6.1",
+        "J2.15","J2.16","J2.17","J2.18","Q1.1 R1.2 R2.1","Q1.3 R6.2"]
+    expected={frozenset(row.split()) for row in expected_nets}
+    nets={n.get("name"):[f"{p.get('ref')}.{p.get('pin')}" for p in n.findall("node")]
+          for n in root.findall("nets/net")}
+    if (len(nets)!=21 or sum(map(len,nets.values()))!=51
+            or {frozenset(v) for v in nets.values()}!=expected
+            or "J1.1" not in nets.get("+3V3",[]) or "J1.2" not in nets.get("GND",[])):
+        raise ValueError(f"28005 netlist mismatch: {nets}")
+    print("28005 reference: 9 parts, 51 terminals, 16 connected nets, 5 NC")
+
+
+def validate_module(root):
+    """Reconcile the harness, sheet 07 notes and the actual S31 pin table."""
+    with (root / "validation/hx28005/j1-j6.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.reader(f, strict=True))[1:]
+    with (root / "pins.csv").open(encoding="utf-8-sig", newline="") as f:
+        board = {r[3]: r[8] for r in csv.reader(f) if r[0] == "J6"}
+    # Hongxun V1.1 pp. 3-4. J1.13 is open only for the capacitive option.
+    names = "+3V3 GND CS RESET DC MOSI SCK LED MISO SCL TP_RST SDA NC INT".split()
+    pins = "1 14 11 13 12 9 8 2 10 4 6 5 - 7".split()
+    nets = "+3V3 GND /IO23 /IO25 /IO24 /IO21 /IO20 /IO2 /IO22 /IO8 /IO10 /IO9 - /IO11".split()
+    modes = "电源输出 共地 输出 输出 输出 输出 输出 输出 输入 开漏 输出 双向开漏 悬空 输入".split()
+    if len(rows) != 14 or board.get("3") != "/IO3" or len(board) != 14:
+        raise ValueError("28005 / J6 应各有 14 脚，J6.3 为 GPIO3 备用")
+    schematic = (root / "s31.kicad_sch").read_text(encoding="utf-8-sig")
+    notes = [s.split() for s in re.findall(r'\(text "(J1\.\d+ [^"]*|J6\.3 [^"]*)"', schematic)]
+    expected = [["J6.3", "SPARE", "OPEN"]]
+    for i, (row, name, pin, net, mode) in enumerate(zip(rows, names, pins, nets, modes), 1):
+        if (len(row) != 6 or not row[5] or row[:5] != [str(i), name, pin, net, mode]
+                or (pin != "-" and board.get(pin) != net)):
+            raise ValueError(f"28005 J1.{i} 与电容款线表或主板不符")
+        expected.append([f"J1.{i}", name, "OPEN" if pin == "-" else f"J6.{pin}"])
+    if sorted(notes) != sorted(expected):
+        raise ValueError("S31 原理图 07 区标注与线表不一致")
+    print("28005 J1 / S31 J6 通过，13 根错序跳线，J1.13 和 J6.3 空置。未经实测。")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", nargs="?", type=Path, default=DEFAULT_FILE,
                         help="UTF-8 核对表，默认读取脚本同一目录的 display-gate.md")
-    path = parser.parse_args(argv).file
+    parser.add_argument("--module", action="store_true", help="核对 28005 电容模块及主板接线标注")
+    parser.add_argument("--reference-xml", type=Path, help="连同 --module 核对模块参考图导出的 XML")
+    args = parser.parse_args(argv)
+    if args.reference_xml and not args.module:
+        parser.error("--reference-xml 需要 --module")
+    path = args.file
+    if args.module:
+        try:
+            validate_module(path.resolve().parents[1])
+            if args.reference_xml:
+                validate_reference(args.reference_xml)
+        except (ValueError, OSError, csv.Error, ET.ParseError, IndexError) as exc:
+            print(f"28005 核对失败，{exc}", file=sys.stderr)
+            return 1
+        return 0
     try:
         issues = review(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError) as exc:

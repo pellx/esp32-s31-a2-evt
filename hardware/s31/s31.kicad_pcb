@@ -1895,7 +1895,7 @@
 			)
 		)
 	)
-	(footprint "Capacitor_SMD:CP_Elec_6.3x5.4"
+	(footprint "S31:CP_Elec_6.3x5.4_UWT"
 		(layer "F.Cu")
 		(uuid "3c24e4f7-1dfb-472e-85a3-7c59387dbcbc")
 		(at 111 139.4 180)
@@ -2305,7 +2305,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.8 0 180)
+			(at -2.7 0 180)
 			(size 3.5 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
@@ -2314,7 +2314,7 @@
 			(uuid "670d190c-3318-4869-b5d1-05ed673665d9")
 		)
 		(pad "2" smd roundrect
-			(at 2.8 0 180)
+			(at 2.7 0 180)
 			(size 3.5 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)

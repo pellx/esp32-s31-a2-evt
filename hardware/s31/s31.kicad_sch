@@ -22800,7 +22800,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+		(property "Footprint" "S31:CP_Elec_6.3x5.4_UWT"
 			(at 114.3 179.07 0)
 			(hide yes)
 			(show_name no)

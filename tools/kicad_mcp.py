@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -17,6 +18,7 @@ from mcp.server.fastmcp import FastMCP
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT.parent / "KiCad" / "10.0" / "bin" / "kicad-cli.exe"
+SETTINGS = ROOT.parent / "KiCad" / "settings"
 server = FastMCP("esp32-kicad")
 
 
@@ -35,7 +37,7 @@ def run_cli(*args: str | Path) -> str:
         raise FileNotFoundError(f"KiCad is missing at {CLI}")
     result = subprocess.run(
         [CLI, *args], cwd=ROOT, capture_output=True, encoding="utf-8",
-        errors="replace", timeout=120,
+        errors="replace", timeout=120, env={**os.environ, "KICAD_CONFIG_HOME": str(SETTINGS)},
     )
     if result.returncode:
         raise RuntimeError(f"KiCad error {result.returncode}: {result.stderr or result.stdout}")

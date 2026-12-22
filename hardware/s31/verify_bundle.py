@@ -6,7 +6,8 @@
 
 默认在脚本所在目录查找 s31.kicad_pro。仅运行可信包内的三个配套脚本。
 每次新建结果目录，保留日志、摘要和 ERC/DRC JSON，自动清理临时副本。
-退出码 0 通过，1 存在差异或违规，2 缺件或运行失败。未检查 3D、制造文件及实物。
+退出码 0 通过，1 存在差异或违规，2 缺件或运行失败。只核对项目模型文件存在性，
+未检查三维几何、标准 3D 库、制造文件及实物。
 """
 import argparse
 import csv
@@ -44,6 +45,13 @@ def prepare(root, work, summary):
         if "/" in fp or "\\" in fp or ":" in fp:
             raise ValueError(f"不支持的本地封装路径 {fp}")
         files.add(f"S31.pretty/{fp}.kicad_mod")
+    for model in re.findall(r'\(model\s+"([^"]+)"', pcb):
+        if model.startswith("$" + "{KICAD10_3DMODEL_DIR}/"):
+            continue
+        match = re.fullmatch(r'\$\{KIPRJMOD\}/(3dmodels/[\w.-]+\.(?:step|stp|wrl))', model, re.I)
+        if not match:
+            raise ValueError(f"非便携或未知模型路径 {model}")
+        files.add(match[1])
     for name in sorted(files):
         src = root / name
         if not src.is_file() or not src.stat().st_size or root not in src.resolve().parents:

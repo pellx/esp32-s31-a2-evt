@@ -3255,8 +3255,8 @@
 		)
 	)
 	(gr_line
-		(start 134 94.6)
-		(end 134 113.8)
+		(start 134.55 94.6)
+		(end 134.55 113.8)
 		(stroke
 			(width 0.16)
 			(type solid)
@@ -3359,7 +3359,7 @@
 		(uuid "b57d5080-1705-5dbc-8348-3ed82881d6c4")
 	)
 	(gr_text "3V3"
-		(at 132.82 86.4 0)
+		(at 133.25 86.4 0)
 		(layer "F.SilkS")
 		(uuid "780dd8c8-7eca-5efd-a637-445eb60fa6f1")
 		(effects
@@ -3370,7 +3370,7 @@
 		)
 	)
 	(gr_text "GND"
-		(at 133.03 88.94 0)
+		(at 133.25 88.94 0)
 		(layer "F.SilkS")
 		(uuid "195ca590-e502-54d7-a90d-bf73fc783cc3")
 		(effects

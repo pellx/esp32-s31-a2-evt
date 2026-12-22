@@ -119,6 +119,14 @@ def add_board(project: str, board: str) -> str:
         stage = Path(tmp)
         for source in (sch, sch.with_suffix(".kicad_pro")):
             shutil.copyfile(source, stage / source.name)
+        # The candidate lives in build/, but its local libraries stay with the project.
+        for name in ("sym-lib-table", "fp-lib-table"):
+            table = sch.parent / name
+            if table.is_file() and table.resolve() == table:
+                content = table.read_text(encoding="utf-8")
+                (stage / name).write_text(
+                    content.replace("${KIPRJMOD}", sch.parent.as_posix()), encoding="utf-8"
+                )
         candidate = stage / dest.name
         candidate.write_text(board, encoding="utf-8", newline="\n")
         report = drc(candidate, out, save=True)

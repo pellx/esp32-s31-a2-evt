@@ -12451,7 +12451,7 @@
 		(uuid "76b62f66-53f7-4b1b-90ed-8af6122004ca")
 	)
 	(gr_text "PWR IN"
-		(at 103.45 152.05 0)
+		(at 103.45 152.8 0)
 		(layer "F.SilkS")
 		(uuid "dade6806-bec5-46fa-bb65-617e166a5876")
 		(effects
@@ -12484,7 +12484,7 @@
 		)
 	)
 	(gr_text "+5V"
-		(at 104.25 153.7 0)
+		(at 104.25 153.97 0)
 		(layer "F.SilkS")
 		(uuid "0d5c5511-9238-4250-b323-5f473d844094")
 		(effects
@@ -12517,7 +12517,7 @@
 		)
 	)
 	(gr_text "GND"
-		(at 108.21 153.7 0)
+		(at 108.21 153.97 0)
 		(layer "F.SilkS")
 		(uuid "6f410aaf-52b3-4f40-9311-9795d6b13e77")
 		(effects

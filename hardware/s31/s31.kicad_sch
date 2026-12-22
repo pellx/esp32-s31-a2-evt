@@ -11917,7 +11917,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA6045S"
+		(property "Footprint" "Inductor_SMD:L_Taiyo-Yuden_NR-60xx"
 			(at 341.63 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -11928,7 +11928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.icbanq.com/icdownload/V2_DATA/ICBShop/Board/Murata/J%28E%29TE243B-0037_DG6045C_reference.pdf"
 			(at 341.63 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -11941,6 +11941,17 @@
 		)
 		(property "Description" "Inductor"
 			(at 341.63 40.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1255AY-3R9N=P3"
+			(at 341.63 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""离线复核 S31 A0。需要 Python 3.9+、KiCad 10.0 和标准符号、封装库。
+"""离线复核 S31 A0。需要 Python 3.9+、KiCad 10.0 和标准符号、封装、3D 库。
 
     python verify_bundle.py "/path/to/kicad-cli"
     python verify_bundle.py --kicad-cli kicad-cli --root . --output checks
 
 默认在脚本所在目录查找 s31.kicad_pro。仅运行可信包内的三个配套脚本。
 每次新建结果目录，保留日志、摘要和 ERC/DRC JSON，自动清理临时副本。
-退出码 0 通过，1 存在差异或违规，2 缺件或运行失败。只核对项目模型文件存在性，
-未检查三维几何、标准 3D 库、制造文件及实物。
+退出码 0 通过，1 存在差异或违规，2 缺件或运行失败。逐件读回 STL，比对 48 个 A0 板上包围盒及五个项目包络的哈希与体积。
+不核定实际器件尺寸、干涉、制造文件、手册或实物。
 """
 import argparse
 import csv
 import hashlib
 import json
+import math
+import struct
 import os
 from pathlib import Path
 import re
@@ -26,6 +28,10 @@ from datetime import datetime
 
 FILES = """s31.kicad_pro s31.kicad_sch s31.kicad_pcb s31.kicad_dru
 sym-lib-table fp-lib-table S31.kicad_sym check_module.py check_nets.py pin_table.py pins.csv
+bom.csv reports/s31.xml reports/erc.json reports/drc.json reports/usb-ground.json reports/usb.txt
+validation/audio-tf-tests.md validation/check_display.py validation/display-gate.md
+validation/host-tests.md validation/signal-check.py validation/usb_check.py
+3dmodels/README.md S31.pretty/JST_PH_2P_PTH_0825.kicad_mod
 S31.pretty/ESP32-S31-WROOM-1.kicad_mod S31.pretty/USB_A_67643_Edge.kicad_mod""".split()
 DEFAULT_IGNORED = {
     "erc": {"single_global_label", "four_way_junction", "simulation_model_issue", "footprint_filter"},
@@ -45,13 +51,7 @@ def prepare(root, work, summary):
         if "/" in fp or "\\" in fp or ":" in fp:
             raise ValueError(f"不支持的本地封装路径 {fp}")
         files.add(f"S31.pretty/{fp}.kicad_mod")
-    for model in re.findall(r'\(model\s+"([^"]+)"', pcb):
-        if model.startswith("$" + "{KICAD10_3DMODEL_DIR}/"):
-            continue
-        match = re.fullmatch(r'\$\{KIPRJMOD\}/(3dmodels/[\w.-]+\.(?:step|stp|wrl))', model, re.I)
-        if not match:
-            raise ValueError(f"非便携或未知模型路径 {model}")
-        files.add(match[1])
+    files.update(f"3dmodels/{ref}.step" for ref in LOCAL)
     for name in sorted(files):
         src = root / name
         if not src.is_file() or not src.stat().st_size or root not in src.resolve().parents:
@@ -98,7 +98,8 @@ def environment(cli, work, share, log):
     settings.mkdir(parents=True)
     for name in tables:
         shutil.copyfile(base / "template" / name, settings / name)
-    for key, subdir in (("KICAD10_SYMBOL_DIR", "symbols"), ("KICAD10_FOOTPRINT_DIR", "footprints")):
+    for key, subdir in (("KICAD10_SYMBOL_DIR", "symbols"), ("KICAD10_FOOTPRINT_DIR", "footprints"),
+                        ("KICAD10_3DMODEL_DIR", "3dmodels")):
         path = base / subdir
         if not path.is_dir() and env.get(key):
             path = Path(env[key])
@@ -149,9 +150,262 @@ def check_csv(work, xml):
         raise ValueError("U3 型号不符")
 
 
+
+def netlist(xml):
+    parts, nets, pins = {}, set(), {}
+    for c in xml.findall("components/comp"):
+        ref = c.attrib["ref"]
+        if ref in parts:
+            raise ValueError(f"XML 重复位号 {ref}")
+        parts[ref] = (c.findtext("value"), c.findtext("footprint"))
+    for net in xml.findall("nets/net"):
+        name = net.attrib["name"]
+        if not name or name in nets or not net.findall("node"):
+            raise ValueError(f"XML 空网或重复网络 {name!r}")
+        nets.add(name)
+        for node in net.findall("node"):
+            key = node.attrib["ref"], node.attrib["pin"]
+            if key in pins or key[0] not in parts:
+                raise ValueError(f"XML 重复端点或未知元件 {key}")
+            pins[key] = (name, node.get("pinfunction"), node.get("pintype"))
+    return parts, nets, pins
+
+
+def compare_xml(work, summary, log):
+    parts, nets, pins = netlist(ET.parse(work / "net.xml"))
+    saved = work / "reports/s31.xml"
+    old, names, points = netlist(ET.parse(saved))
+    diffs = {}
+    for label, a, b in (("components", old, parts), ("endpoints", points, pins)):
+        diffs[label] = [{"id": key, "saved": a.get(key), "live": b.get(key)}
+                        for key in sorted(a.keys() | b.keys()) if a.get(key) != b.get(key)]
+    diffs["nets"] = sorted(names ^ nets)
+    nc = sorted(".".join(k) for k, v in pins.items() if "no_connect" in (v[2] or ""))
+    summary["xml"] = dict(components=len(parts), nets=len(nets), endpoints=len(pins), nc=nc, differences=diffs)
+    log(f"XML {len(parts)} 元件，{len(nets)} 网络，{len(pins)} 端点，含 NC {nc}")
+    for name, differences in diffs.items():
+        if differences:
+            summary["issues"].append(f"reports/s31.xml {name} 差异 {len(differences)}，首项 {differences[0]}")
+    if (len(parts), len(nets), len(pins), nc) != (48, 72, 224, ["U1.21", "U1.26"]):
+        summary["issues"].append("实时 XML 与 A0 预期规模或 NC 不符")
+    if re.search(r'(?i)[a-z]:[\\/](?!/)|>(?:/[^<]+/|\\\\)[^<]*<', saved.read_text(encoding="utf-8-sig")):
+        summary["issues"].append("reports/s31.xml 含疑似本机绝对路径")
+    with (work / "bom.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f, strict=True))
+    bom = {r["位号"]: (r["网表原值"], r["网表封装"]) for r in rows}
+    summary["bom_rows"] = len(rows)
+    if bom != parts or len(bom) != len(rows) or any(r["单板数量"] != "1" for r in rows):
+        summary["issues"].append("bom.csv 位号、数量、原值或封装与实时网表不符")
+    return parts
+
+
+# A0 机械基准取自 3dmodels/README.md 和项目 STEP 实体。
+# 封装原点与角度，局部包围盒，实体体积 mm³，文本换行规范化后的 SHA-256。
+LOCAL = {
+    "J2": ((104.25, 158.6, 0), (-1.95, -4.8, -3.7, 5.91, 3.7, 10.9), 287.91528,
+           "32e5c28a89db791ad8796b09dce1a2bddaaa4367cabf07e35310765226d24559"),
+    "J4": ((134, 157.8, 180), (-5.955, -5.7, 0, 5.995, 5.7, 1.42), 193.4466,
+           "3ca872bffe7cec9c90c93be8a19dbed00e211ce46f5253454d806b6d5996d707"),
+    "L1": ((116.75, 153.1, 0), (-3.15, -3.15, 0, 3.15, 3.15, 4.5), 178.605,
+           "0b754594e6532f1814dbcc1ac746b65d8117375550c81205009e0882962537b9"),
+    "U1": ((134, 106.75, 0), (-9, -12.75, 0, 9, 12.75, 3.1351), 1025.791653,
+           "963e504b088fb19b8a2c39be39e1db6cbd8962544f0c5b54d78eb01be37155a8"),
+    "U4": ((114, 132, 180), (-3.1, -2.55, 0, 3.1, 2.55, 1.7), 37.165984,
+           "e96da4200eaf2549b1f68fda673d1215ed416d22d953139a3052becf6ce60540"),
+}
+SPECIAL = {
+    "J3": "Connector_USB.3dshapes/USB_A_Molex_67643_Horizontal.step",
+    "J5": "Connector_JST.3dshapes/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.step",
+}
+
+
+def sexpr(path):
+    """解析实际 KiCad S 表达式，避免把嵌套的 at 或字符串误当成封装属性。"""
+    stack = [[]]
+    for token in re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()"]+', path.read_text(encoding="utf-8-sig")):
+        if token == "(":
+            stack.append([])
+        elif token == ")":
+            if len(stack) == 1:
+                raise ValueError(f"{path.name} 多余右括号")
+            node = stack.pop()
+            stack[-1].append(node)
+        else:
+            stack[-1].append(token[1:-1] if token.startswith('"') else token)
+    if len(stack) != 1 or len(stack[0]) != 1:
+        raise ValueError(f"{path.name} 结构异常")
+    return stack[0][0]
+
+
+def children(node, tag):
+    return [n for n in node if isinstance(n, list) and n and n[0] == tag]
+
+
+def check_binding(fp, ref, uri):
+    models = children(fp, "model")
+    if len(models) != 1 or models[0][1] != uri:
+        raise ValueError(f"{ref} 必须且仅绑定一个 {uri}，实际 {[m[1] for m in models]}")
+    model = models[0]
+    if len(model) != 5:
+        raise ValueError(f"{ref} 存在隐藏、额外选项或缺失变换")
+    for tag, value in (("offset", 0), ("rotate", 0), ("scale", 1)):
+        entries = children(model, tag)
+        if len(entries) != 1 or len(entries[0]) != 2 or entries[0][1][0] != "xyz" or \
+                list(map(float, entries[0][1][1:])) != [value] * 3:
+            raise ValueError(f"{ref} 模型 {tag} 异常")
+
+
+def bindings(work, parts, library):
+    board = sexpr(work / "s31.kicad_pcb")
+    holes = {"H1", "H2", "H3", "H4"}
+    seen, result = set(), {}
+    for fp in children(board, "footprint"):
+        refs = [p[2] for p in children(fp, "property") if p[1] == "Reference"]
+        if len(refs) != 1 or refs[0] in seen:
+            raise ValueError(f"封装位号缺失或重复 {refs}")
+        ref = refs[0]
+        seen.add(ref)
+        if ref in holes:
+            if children(fp, "model") or not fp[1].startswith("MountingHole:"):
+                raise ValueError(f"{ref} 安装孔或模型异常")
+            continue
+        if ref not in parts or fp[1] != parts[ref][1]:
+            raise ValueError(f"{ref} 板上封装与 XML 不符")
+        if ref in LOCAL:
+            uri = "$" + "{KIPRJMOD}/3dmodels/" + ref + ".step"
+            path = work / "3dmodels" / (ref + ".step")
+            at, = children(fp, "at")
+            pose = list(map(float, at[1:]))
+            if len(pose) == 2:
+                pose.append(0)
+            if tuple(pose) != LOCAL[ref][0] or children(fp, "layer") != [["layer", "F.Cu"]]:
+                raise ValueError(f"{ref} 面别、坐标或角度与模型基准不符")
+        else:
+            name = SPECIAL.get(ref, fp[1].replace(":", ".3dshapes/") + ".step")
+            if not re.fullmatch(r"[\w.-]+\.3dshapes/[\w.-]+\.step", name):
+                raise ValueError(f"{ref} 非标准模型路径 {name}")
+            uri = "$" + "{KICAD10_3DMODEL_DIR}/" + name
+            path = library / name
+        check_binding(fp, ref, uri)
+        if fp[1].startswith("S31:"):
+            check_binding(sexpr(work / "S31.pretty" / (fp[1][4:] + ".kicad_mod")), ref, uri)
+        if not path.is_file() or not path.stat().st_size:
+            raise ValueError(f"{ref} 缺少 STEP {path}")
+        digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if ref in LOCAL and digest != LOCAL[ref][3]:
+            raise ValueError(f"{ref} 项目 STEP 与已核包络 SHA-256 不符")
+        result[ref] = dict(uri=uri, sha256_lf=digest)
+    if seen != parts.keys() | holes or not LOCAL.keys() <= result.keys():
+        raise ValueError("装配元件、项目模型或安装孔有遗漏")
+    return result
+
+
+# KiCad 10.0.9 对 A0 标准器件逐件导出所得板上包围盒，单位 mm。
+# 这是装配回归基准，不代表厂商尺寸。改布局或更换标准库时须复核。
+STANDARD_BOUNDS = {
+    "C1": (117.4, -103.56, 1.595, 120.6, -101.96, 3.195),
+    "C10": (115.15, -104.6, 1.595, 116.15, -104.1, 2.095),
+    "C11": (113.5, -110.45, 1.595, 114.5, -109.95, 2.095),
+    "C12": (101.65, -107.22, 1.595, 109.45, -100.62, 9.295),
+    "C13": (132.4, -160.805, -1.335, 134.4, -159.555, -0.085),
+    "C14": (133.2, -162.3, -0.585, 134.2, -161.8, -0.085),
+    "C15": (107.1, -142.7, 1.595, 114.9, -136.1, 6.995),
+    "C16": (107.8, -131.765, 1.595, 109.4, -130.965, 2.395),
+    "C2": (122.7, -102.55, 1.595, 123.2, -101.55, 2.095),
+    "C3": (121.4, -105.9, 1.595, 123.0, -105.1, 2.395),
+    "C4": (108.4, -152.6, 1.595, 111.6, -151.0, 3.195),
+    "C5": (108.15, -149.25, 1.595, 109.15, -148.75, 2.095),
+    "C6": (114.9, -147.3, 1.595, 115.9, -146.8, 2.095),
+    "C7": (115.85, -158.65, 1.595, 119.05, -157.05, 3.195),
+    "C8": (115.85, -161.5, 1.595, 119.05, -159.9, 3.195),
+    "C9": (112.5, -102.13, 1.595, 115.7, -100.53, 3.195),
+    "D1": (112.6, -118.6, -1.635, 115.4, -115.7, -0.085),
+    "J1": (146.73, -104.77, -1.405, 154.35, -102.23, 10.135),
+    "J3": (96.76, -125.2008, -2.201418, 112.02, -109.0992, 9.325),
+    "J5": (101.5, -133.45, -1.805, 106.05, -127.55, 7.595),
+    "J6": (121.58, -159.29, -1.405, 124.12, -123.73, 10.135),
+    "J7": (144.48, -159.29, -1.405, 147.02, -123.73, 10.135),
+    "J8": (159.58, -151.37, -1.405, 162.12, -110.73, 10.135),
+    "R1": (122.25, -104.3, 1.595, 123.25, -103.8, 1.945),
+    "R10": (128.9, -149.75, 1.595, 129.4, -148.75, 1.945),
+    "R11": (136.85, -149.75, 1.595, 137.35, -148.75, 1.945),
+    "R12": (135.55, -149.75, 1.595, 136.05, -148.75, 1.945),
+    "R13": (134.25, -149.75, 1.595, 134.75, -148.75, 1.945),
+    "R14": (141.9, -154.5, 1.595, 142.4, -153.5, 1.945),
+    "R15": (118.7, -134.25, 1.595, 119.7, -133.75, 1.945),
+    "R16": (135.25, -122.6, 1.595, 135.75, -121.6, 1.945),
+    "R2": (145.15, -118.35, 1.595, 146.15, -117.85, 1.945),
+    "R3": (145.5, -106.4, 1.595, 146.5, -105.9, 1.945),
+    "R4": (115.15, -106.0, 1.595, 116.15, -105.5, 1.945),
+    "R5": (112.0, -107.7, 1.595, 113.0, -107.2, 1.945),
+    "R6": (126.0, -110.85, -0.435, 127.0, -110.35, -0.085),
+    "R7": (126.0, -112.07, -0.435, 127.0, -111.57, -0.085),
+    "R8": (140.55, -122.55, 1.595, 141.05, -121.55, 1.945),
+    "R9": (130.35, -149.75, 1.595, 130.85, -148.75, 1.945),
+    "SW1": (116.35, -111.85, 1.595, 122.75, -106.65, 2.395),
+    "SW2": (149.8, -121.1, 1.595, 156.2, -115.9, 2.395),
+    "U2": (110.6, -149.45, 1.595, 113.4, -146.55, 2.545),
+    "U3": (111.15, -105.9, 1.595, 113.95, -103.0, 3.145),
+}
+
+
+def mesh(path, ref):
+    data = path.read_bytes()
+    if data.lstrip().startswith(b"solid"):
+        vertices = [tuple(map(float, s.split())) for s in re.findall(rb"vertex\s+([^\r\n]+)", data)]
+    else:
+        if len(data) < 84 or len(data) != 84 + 50 * struct.unpack_from("<I", data, 80)[0]:
+            raise ValueError(f"{ref} 二进制 STL 不完整")
+        vertices = [t[i:i+3] for t in struct.iter_unpack("<12fH", data[84:]) for i in (3, 6, 9)]
+    if not vertices or len(vertices) % 3 or any(len(v) != 3 or not all(map(math.isfinite, v)) for v in vertices):
+        raise ValueError(f"{ref} KiCad 未读回有效模型")
+    low = tuple(map(min, zip(*vertices)))
+    high = tuple(map(max, zip(*vertices)))
+    if any(a >= b for a, b in zip(low, high)):
+        raise ValueError(f"{ref} 空几何")
+    result = dict(triangles=len(vertices)//3, bounds_mm=low + high)
+    if ref in LOCAL:
+        (x, y, angle), (a, b, c, d, e, f), expected, _ = LOCAL[ref]
+        if angle == 180:
+            a, b, d, e = -d, -e, -a, -b
+        # A0 在 KiCad 10.0 导出坐标中的 F.Cu 安装面为 +1.595 mm。
+        target = (x+a, -y+b, 1.595+c, x+d, -y+e, 1.595+f)
+        err = max(abs(u-v) for u, v in zip(target, low + high))
+        volume = 0.0
+        for i in range(0, len(vertices), 3):
+            (a,b,c), (d,e,f), (g,h,j) = vertices[i:i+3]
+            volume += (a*(e*j-f*h) + b*(f*g-d*j) + c*(d*h-e*g))/6
+        result.update(bounds_error_mm=round(err, 7), volume_mm3=round(volume, 6))
+        if err > .001 or abs(volume - expected) > .01:
+            raise ValueError(f"{ref} 板上包络或体积不符 {result}")
+    else:
+        if ref not in STANDARD_BOUNDS:
+            raise ValueError(f"{ref} 缺少标准模型装配基准")
+        err = max(abs(u-v) for u, v in zip(STANDARD_BOUNDS[ref], low + high))
+        result["bounds_error_mm"] = round(err, 7)
+        if err > .001:
+            raise ValueError(f"{ref} 标准模型板上包络偏差 {err:.6f} mm，请核对库版本、方向和位置")
+    return result
+
+
+def check_models(work, parts, env, cli, run, summary, log):
+    models = bindings(work, parts, Path(env["KICAD10_3DMODEL_DIR"]))
+    summary["models"] = models
+    for ref, info in sorted(models.items()):
+        name = ref + ".stl"
+        run(cli, "pcb", "export", "stl", "--no-board-body", "--component-filter", ref,
+            "--user-origin", "0x0mm", "-o", name, "s31.kicad_pcb")
+        info.update(mesh(work / name, ref))
+        (work / name).unlink()
+    log(f"3D 通过，逐件读回 {len(models)} 个模型，含 {len(LOCAL)} 个项目包络和 3 个本地封装绑定")
+
+
 def inspect_report(path, kind):
     data = read_json(path)
-    if not {"error", "warning"}.issubset(data["included_severities"]):
+    source = "s31.kicad_sch" if kind == "erc" else "s31.kicad_pcb"
+    if Path(data["source"]).name != source:
+        raise ValueError(f"{path.name} 来源不符")
+    if not {"error", "warning", "exclusion"}.issubset(data["included_severities"]):
         raise ValueError(f"{path.name} 未覆盖错误和警告")
     if kind == "erc":
         if not data["sheets"]:
@@ -213,20 +467,24 @@ def verify(args, work, output, summary, log):
         skipped = set(result["ignored"]) - DEFAULT_IGNORED[kind]
         if skipped:
             issues.append(f"{kind.upper()} 额外忽略 {sorted(skipped)}")
-        # 包内若附常用命名的 KiCad JSON，比较计数、严重性与忽略项。
-        found = False
-        for folder in (root, root / "reports", root / "logs"):
-            for name in (kind, kind + "-s31", "s31-" + kind, "s31_" + kind):
-                saved = folder / (name + ".json")
-                if saved.is_file():
-                    found = True
-                    log(f"对照随包报告 {saved.relative_to(root)}")
-                    if inspect_report(saved, kind) != result:
-                        issues.append(f"{saved.name} 与本次检查统计不符")
-        if not found:
-            log(f"未附可对照的 {kind.upper()} JSON，采用本次实跑报告")
+        saved = work / "reports" / (kind + ".json")
+        if inspect_report(saved, kind) != result:
+            issues.append(f"reports/{saved.name} 与本次检查统计不符")
+        else:
+            log(f"reports/{saved.name} 检查统计与忽略项一致")
 
+    usb_hash = read_json(work / "reports/usb-ground.json")["sha256"].lower()
+    summary["usb_ground_sha256"] = usb_hash
+    if usb_hash != summary["sha256"]["s31.kicad_pcb"]:
+        pcb_lf = (work / "s31.kicad_pcb").read_bytes().replace(b"\r\n", b"\n")
+        if usb_hash in {hashlib.sha256(x).hexdigest() for x in (pcb_lf, pcb_lf.replace(b"\n", b"\r\n"))}:
+            log("USB 地铜报告对应相同 PCB 文本，换行符不同")
+        else:
+            issues.append("USB 地铜分析报告与 PCB 文件 SHA-256 不符")
+    if not (work / "reports/usb.txt").read_text(encoding="utf-8-sig").strip().endswith("\nPASS"):
+        issues.append("reports/usb.txt 未通过")
     run(cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", "net.xml", "s31.kicad_sch")
+    parts = compare_xml(work, summary, log)
     # -I 隔离用户路径和 PYTHONOPTIMIZE，确保配套脚本的 assert 实际执行。
     for script in (["check_module.py"], ["check_nets.py", "net.xml"],
                    ["pin_table.py", "net.xml", "generated.csv"]):
@@ -238,6 +496,7 @@ def verify(args, work, output, summary, log):
         log("逐针表与实时 XML 一致，128 脚、GPIO37、U3、J6 均通过")
     except ValueError as exc:
         issues.append(str(exc))
+    check_models(work, parts, env, cli, run, summary, log)
 
 
 def main():
@@ -245,7 +504,7 @@ def main():
     parser.add_argument("cli", nargs="?", help="kicad-cli 路径，默认从 PATH 查找")
     parser.add_argument("--kicad-cli", help="与位置参数二选一")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent, help="含 s31.kicad_pro 的目录")
-    parser.add_argument("--share", type=Path, help="KiCad 数据目录，含 template、symbols 和 footprints")
+    parser.add_argument("--share", type=Path, help="KiCad 数据目录，含 template、symbols、footprints 和 3dmodels")
     parser.add_argument("--output", type=Path, help="结果父目录，默认使用系统临时目录")
     args = parser.parse_args()
     if args.cli and args.kicad_cli:
@@ -265,7 +524,7 @@ def main():
                 verify(args, Path(temp), output, summary, log)
             code = int(bool(summary["issues"]))
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError,
-                csv.Error, ET.ParseError) as exc:
+                IndexError, csv.Error, ET.ParseError) as exc:
             summary["issues"].append(str(exc))
             code = 2
         for issue in summary["issues"]:

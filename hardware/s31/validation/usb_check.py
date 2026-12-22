@@ -1,9 +1,10 @@
-"""Read-only USB routing regression check for the S31 A0-WIP two-layer PCB.
+"""Read-only USB routing regression check for the S31 A2-EVT two-layer PCB.
 
 KiCad 10 python.exe -B usb_check.py path/to/s31.kicad_pcb
 Lengths are planar trace centerlines, excluding via barrels and resistor bodies.
-Default ceilings round the observed A0 routing up to the next micrometre.
-They are regression limits, not USB compliance or impedance specifications.
+The A2 regression baselines are D- 21.557291 mm and D+ 22.112338 mm,
+with a pair-length difference ceiling of 0.556 mm. These are regression
+limits for this PCB, not USB 90-ohm impedance or eye-diagram compliance.
 Exit 0 for pass, 1 for failed checks, 2 for input errors.
 """
 

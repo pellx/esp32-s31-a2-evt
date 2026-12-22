@@ -1,6 +1,6 @@
 {
   "pcb": "s31.kicad_pcb",
-  "sha256": "c89e0bc65dc3db641961bc27f278e2f5ff7613b9266201bdb1ef595027357423",
+  "sha256": "70fe92d7472c062dfe9f473e0b77abbb682b7affef189b7a29711b62fb0c1a14",
   "kicad": "10.0.9",
   "step_mm": 0.01,
   "method": "Opposite saved GND zones only, length-weighted midpoint and midpoint plus both edges. Gaps reset per net/layer. No SI verdict.",

@@ -1,0 +1,217 @@
+(footprint "DSBGA-4_L0.9-W0.9-R2-C2-P0.50-BL"
+	(version 20241229)
+	(generator "copper_kicad")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "TPS22910AYZVT (C2150034) DSBGA-4(0.9x0.9) — -40℃~+85℃ 1 1.4V~5.5V 2A 60mΩ Active Low Load Switch Under-voltage lockout、Reverse current blocking DSBGA-4(0.9x0.9) Pow | Source: JLCEDA/EasyEDA Official Library (https://lceda.cn/ , https://easyeda.com) — converted locally by Copper for KiCad | easyeda:bfeda40f51a043e4a1231cb0baca6346")
+	(tags "C2150034 TPS22910AYZVT LCSC JLCPCB")
+	(property "Reference" "REF**"
+		(at 0 -1.56 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DSBGA-4_L0.9-W0.9-R2-C2-P0.50-BL"
+		(at 0 1.6 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "TPS22910AYZVT (C2150034) DSBGA-4(0.9x0.9) — -40℃~+85℃ 1 1.4V~5.5V 2A 60mΩ Active Low Load Switch Under-voltage lockout、Reverse current blocking DSBGA-4(0.9x0.9) Pow | Source: JLCEDA/EasyEDA Official Library (https://lceda.cn/ , https://easyeda.com) — converted locally by Copper for KiCad | easyeda:bfeda40f51a043e4a1231cb0baca6346"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -0.4499 0.4499)
+		(end -0.3999 0.4499)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center -0.5081 0.2541)
+		(end -0.408 0.2541)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+	)
+	(fp_poly
+		(pts
+			(xy -0.45 -0.45)
+			(xy 0.45 -0.45)
+			(xy 0.45 0.45)
+			(xy -0.45 0.45)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.5486 0.5486)
+		(end -0.3988 0.5486)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.3988 0.5486)
+		(end -0.5486 0.3988)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.5486 0.3988)
+		(end -0.5486 0.5486)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.5 0.4)
+		(end -0.5001 0.3988)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.5001 0.3988)
+		(end -0.5001 -0.5001)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.5001 -0.5001)
+		(end 0.5001 -0.5001)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.5001 -0.5001)
+		(end 0.5001 0.5001)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.5001 0.5001)
+		(end -0.3988 0.5001)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.3988 0.5001)
+		(end -0.5 0.45)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -0.8 -0.76)
+		(end 0.76 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "A1" smd circle
+		(at -0.25 0.25)
+		(size 0.184 0.184)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A2" smd circle
+		(at -0.25 -0.2499)
+		(size 0.184 0.184)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B1" smd circle
+		(at 0.2499 0.25)
+		(size 0.184 0.184)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B2" smd circle
+		(at 0.2499 -0.2499)
+		(size 0.184 0.184)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(model "${KIPRJMOD}/libs/copper-lcsc.3dshapes/DSBGA-4_L0.9-W0.9-R2-C2-P0.50-BL.step"
+		(offset
+			(xyz 0 0 0.48)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

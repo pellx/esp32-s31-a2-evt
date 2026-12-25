@@ -1,0 +1,217 @@
+(footprint "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP-2"
+	(version 20241229)
+	(generator "copper_kicad")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "MP1584EN-LF-Z-JSM (C49367328) ESOP-8 — -40℃~+125℃ 1 100kHz~220kHz 3A 4.5V~40V 65uA 800mV~37V Adjustable Buck Built-in No Overcurrent Protection、Light load effi | Source: JLCEDA/EasyEDA Official Library (https://lceda.cn/ , https://easyeda.com) — converted locally by Copper for KiCad | easyeda:4e5abe7bdc4a43e19be4eb3abc7c3771")
+	(tags "C49367328 MP1584EN-LF-Z-JSM LCSC JLCPCB")
+	(property "Reference" "REF**"
+		(at 0 -4.67 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP-2"
+		(at 0 4.67 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "MP1584EN-LF-Z-JSM (C49367328) ESOP-8 — -40℃~+125℃ 1 100kHz~220kHz 3A 4.5V~40V 65uA 800mV~37V Adjustable Buck Built-in No Overcurrent Protection、Light load effi | Source: JLCEDA/EasyEDA Official Library (https://lceda.cn/ , https://easyeda.com) — converted locally by Copper for KiCad | easyeda:4e5abe7bdc4a43e19be4eb3abc7c3771"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -2.4999 3)
+		(end -2.4499 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center -1.9051 3.4001)
+		(end -1.755 3.4001)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+	)
+	(fp_poly
+		(pts
+			(xy -2.5 1.95)
+			(xy -2.5 -1.95)
+			(xy 2.5 -1.95)
+			(xy 2.5 1.95)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.5762 1.5214)
+		(end -2.5762 -1.5214)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.5762 -1.5214)
+		(end 2.5762 -1.5214)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.5762 -1.5214)
+		(end 2.5762 1.5214)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.5762 1.5214)
+		(end -2.5762 1.5214)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -2.1591 1.016)
+		(end -2.009 1.016)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -2.6724 2.6825)
+		(end -2.5223 2.6825)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -2.83 -3.87)
+		(end 2.83 3.87)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd oval
+		(at -1.9051 2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "2" smd oval
+		(at -0.6351 2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "3" smd oval
+		(at 0.6349 2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "4" smd oval
+		(at 1.9049 2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "5" smd oval
+		(at 1.9049 -2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "6" smd oval
+		(at 0.6349 -2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "7" smd oval
+		(at -0.6351 -2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "8" smd oval
+		(at -1.9051 -2.6825)
+		(size 0.63 1.865)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "9" smd rect
+		(at -0.0001 0)
+		(size 3.15 2.26)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(model "${KIPRJMOD}/libs/copper-lcsc.3dshapes/ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP-2.step"
+		(offset
+			(xyz 0 0 0.05)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

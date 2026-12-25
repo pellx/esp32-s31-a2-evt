@@ -84,7 +84,7 @@ FUNCTIONS["IO17"] = ("GPIO17 / I2S_SD", "双向可配置", "复用 INMP441 麦�
 FLEX = "J9/J10 与 J6 外接模块二选一。断电插拔，须核实裸屏料号、针序、间距、触点面、厚度和背光额定值"
 FLEX_SOURCE = "鸿讯 28005 V1.1 第4页内部电路仅供参考，裸屏规格待核"
 JTAG = {54: "MTDO", 55: "MTCK", 56: "MTDI", 57: "MTMS"}
-RAILS = {"GND", "+3V3", "+5V", "/HOST_5V", "+3V3_SD_LCD", "+3V3_AUD", "/PROG_VBUS"}
+RAILS = {"GND", "+3V3", "+5V", "/HOST_5V", "+3V3", "+3V3", "/PROG_VBUS"}
 NC = {("J11", "A8"), ("J11", "B8"), ("U1", "21"), ("U1", "26")} | {("J9", str(i)) for i in range(15, 19)}
 
 # 仅核对本表依赖的板端分配。完整元件与网络检查由 check_nets.py 负责。
@@ -99,14 +99,14 @@ PIN_NETS = {
     "J1": "/UART_TX /UART_RX GND",
     "J2": "+5V GND",
     "J3": "/HOST_5V /USB_D- /USB_D+ GND GND",
-    "J4": "/SD_D2 /SD_D3 /SD_CMD +3V3_SD_LCD /SD_CLK GND /SD_D0 /SD_D1 /CD_SW GND GND",
+    "J4": "/SD_D2 /SD_D3 /SD_CMD +3V3 /SD_CLK GND /SD_D0 /SD_D1 /CD_SW GND GND",
     "J5": "/SPK+ /SPK-",
-    "J6": "+3V3_SD_LCD /IO2 /IO3 /IO8 /IO9 /IO10 /IO11 /IO20 /IO21 /IO22 /IO23 /IO24 /IO25 GND",
+    "J6": "+3V3 /IO2 /IO3 /IO8 /IO9 /IO10 /IO11 /IO20 /IO21 /IO22 /IO23 /IO24 /IO25 GND",
     "J7": "+3V3 /IO12 /IO13 /IO14 /IO15 /IO16 /IO17 /IO18 /IO19 /IO48 /IO49 /IO50 /IO51 GND",
     "J8": "+3V3 /IO33 /IO34 /IO42 /IO43 /IO44 /IO45 /IO46 /IO47 /IO52 /IO53 /IO54 /IO55 /IO56 /IO57 GND",
-    "J9": "GND /IO25 /IO20 /IO24 /IO23 /IO21 /IO22 GND +3V3_SD_LCD +3V3_SD_LCD /K1 /K2 /K3 /K4 NC NC NC NC",
-    "J10": "+3V3_SD_LCD /IO9 /IO8 /IO11 /IO10 GND",
-    "J12": "+3V3 GND",
+    "J9": "GND /IO25 /IO20 /IO24 /IO23 /IO21 /IO22 GND Net-(J9-Pin_10) Net-(J9-Pin_10) /K1 /K2 /K3 /K4 NC NC NC NC",
+    "J10": "+3V3 /IO9 /IO8 /IO11 /IO10 GND",
+    "J12": "/+3V3_EXT GND",
     "J13": "+3V3 GND /IO15 /IO16 /IO17",
 }
 
@@ -122,13 +122,13 @@ def check_paths(components, at):
         "R3": ("0R", "/TX0", "/UART_TX"), "R4": ("10k", "/USB_EN", "GND"),
         "R5": ("10k", "+3V3", "/USB_OC_N"), "R6": ("0R", "/PHY_D-", "/USB_D-"),
         "R7": ("0R", "/PHY_D+", "/USB_D+"), "R8": ("22R", "/SD_CK0", "/SD_CLK"),
-        "R13": ("10k", "+3V3_SD_LCD", "/SD_CMD"), "R14": ("10k", "+3V3_SD_LCD", "/SD_CD_N"),
+        "R13": ("10k", "+3V3", "/SD_CMD"), "R14": ("10k", "+3V3", "/SD_CD_N"),
         "R15": ("10k", "/AMP_EN", "GND"), "R16": ("10k", "+3V3", "/JTAG_SEL"),
-        "R17": ("4k7", "+3V3_SD_LCD", "/IO9"), "R18": ("4k7", "+3V3_SD_LCD", "/IO8"),
+        "R17": ("4k7", "+3V3", "/IO9"), "R18": ("4k7", "+3V3", "/IO8"),
         "R19": ("1k", "/IO2", "/BL_G"), "R20": ("10k", "/BL_G", "GND"),
-        "R25": ("10k", "+3V3_SD_LCD", "/IO23"), "R26": ("1k", "/SD_CD_N", "/CD_SW"),
-        "R27": ("22R", "/LCD_CK0", "/IO20"), "R28": ("10k", "+3V3_SD_LCD", "/IO10"),
-        "R29": ("10k", "+3V3_SD_LCD", "/IO25"), "Q1": ("AO3400A", "/BL_G", "GND", "/BL_D"),
+        "R25": ("10k", "+3V3", "/IO23"), "R26": ("1k", "/SD_CD_N", "/CD_SW"),
+        "R27": ("22R", "/LCD_CK0", "/IO20"), "R28": ("10k", "+3V3", "/IO10"),
+        "R29": ("10k", "+3V3", "/IO25"), "Q1": ("AO3400A", "/BL_G", "GND", "/BL_D"),
     }
     paths.update({
         "R30": ("5k1", "/PROG_CC1", "GND"), "R31": ("5k1", "/PROG_CC2", "GND"),
@@ -136,7 +136,7 @@ def check_paths(components, at):
         "R34": ("10k", "+3V3", "/UART_TX"),
     })
     for i in range(4):
-        paths[f"R{9+i}"] = ("10k", "+3V3_SD_LCD", f"/SD_D{i}")
+        paths[f"R{9+i}"] = ("10k", "+3V3", f"/SD_D{i}")
         paths[f"R{21+i}"] = ("150R", f"/K{i+1}", "/BL_D")
     for ref, (value, *expected) in paths.items():
         comp = components[ref]
@@ -287,11 +287,11 @@ def port_info(ref, pin, name, net, module_pin):
         return ("XL", "YU", "XR", "YD")[int(pin)-15], "NC", "无", "电阻触摸电极，电容款悬空，禁止接 I²C", FLEX_SOURCE
     if ref == "J9" and 11 <= int(pin) <= 14:
         return "LED" + net[1:], "低侧吸电流", "3.3 V 背光域", f"经 R{int(pin)+10} 150 Ω 接 Q1。LED 正向压降及允许电流待核", FLEX_SOURCE
-    if net == "+3V3_SD_LCD":
-        return ("LEDA" if (ref, pin) == ("J9", "10") else "3V3 SD/LCD"), "电源输出", "3.3 V", "U6 独立供电，勿与 J7/J8 并联或反灌", "A2-EVT U6"
     if net == "+3V3":
-        note = "卡电源，近端去耦" if ref == "J4" else "U2 供电，禁止外部反灌或与 J6.1 并联"
-        return "3V3", "电源输出", "3.3 V", note, MODULE + " 表6-2 第44页"
+        note = "TF/显示/音频/主控公共 3.3 V，J12 经 U8 反向电流阻断后接入"
+        if ref == "J4":
+            note = "TF 卡 3.3 V，Slot 1 单线模式，近端去耦"
+        return "3V3", "电源输出", "3.3 V", note, "本轮 MP1584/U8 电源改版"
     if ref == "J4" and pin in ("1", "2", "8"):
         return name, "未驱动", LOGIC, "单线模式，仅保留上拉，未接 U1 数据线", MODULE + " 第36页"
     if module_pin:
@@ -411,3 +411,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

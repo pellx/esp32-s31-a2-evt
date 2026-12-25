@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-25T10:31:12",
+    "date": "2026-12-25T12:48:57",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -35,6 +35,217 @@
     "unconnected_items": [],
     "violations": [
         {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+3V3] (F.Cu), 长度: 6.3000 mm",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 149.7
+                    },
+                    "uuid": "4ec3a31a-9f21-4b24-8576-552a0e704b68"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+3V3] (F.Cu), 长度: 2.4042 mm",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 155.7
+                    },
+                    "uuid": "887a51c1-d9f9-4352-8c6d-bddf34cb2fec"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+3V3] (B.Cu), 长度: 1.9799 mm",
+                    "pos": {
+                        "x": 176.9,
+                        "y": 149.4
+                    },
+                    "uuid": "b51aeeac-ef79-429d-a195-8e76157ad8fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+5V] (F.Cu), 长度: 2.5250 mm",
+                    "pos": {
+                        "x": 110.275,
+                        "y": 151.8
+                    },
+                    "uuid": "96647be3-e8c8-4845-abcb-a83f6c30af33"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+5V] (F.Cu), 长度: 1.5000 mm",
+                    "pos": {
+                        "x": 103.15,
+                        "y": 141.65
+                    },
+                    "uuid": "b86fe808-54c8-44e7-96f6-e67eac6a9d4b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [+5V] (F.Cu), 长度: 0.5950 mm",
+                    "pos": {
+                        "x": 113.05,
+                        "y": 160.575
+                    },
+                    "uuid": "bac4fde5-5a86-4060-8788-650cd2070538"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [Net-(C31-Pad1)] (F.Cu), 长度: 1.2728 mm",
+                    "pos": {
+                        "x": 111.49,
+                        "y": 143.7
+                    },
+                    "uuid": "da38e644-7ac1-43a6-8823-082cd58889ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "过孔 [/SD_D3] (F.Cu - B.Cu)",
+                    "pos": {
+                        "x": 135.8,
+                        "y": 161.6
+                    },
+                    "uuid": "8092a040-f644-477a-aa07-b039fe9f7292"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "走线 [/IO16] (F.Cu), 长度: 3.6250 mm",
+                    "pos": {
+                        "x": 138.625,
+                        "y": 153.925
+                    },
+                    "uuid": "822bc33f-b22c-4b9f-ac97-518a7bbad585"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "过孔 [/IO16] (F.Cu - B.Cu)",
+                    "pos": {
+                        "x": 144.125,
+                        "y": 154.675
+                    },
+                    "uuid": "4aa209bc-944b-4d40-984c-a5eca54e0d0e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "钻孔太靠近其他孔 (规则 'Copper fab: hole to hole' 最小 0.5000 mm; 实际 0.4616 mm)",
+            "items": [
+                {
+                    "description": "过孔 [GND] (F.Cu - B.Cu)",
+                    "pos": {
+                        "x": 114.15,
+                        "y": 140.15
+                    },
+                    "uuid": "2d83ce0b-e821-4a5a-b723-50091cc62a94"
+                },
+                {
+                    "description": "过孔 [GND] (F.Cu - B.Cu)",
+                    "pos": {
+                        "x": 114.85,
+                        "y": 139.85
+                    },
+                    "uuid": "432aceb6-5081-4083-b512-6e5e4603351a"
+                }
+            ],
+            "severity": "warning",
+            "type": "hole_to_hole"
+        },
+        {
+            "description": "封装 'SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL-EP2.0' 与库 'copper-lcsc' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 U2",
+                    "pos": {
+                        "x": 166.0,
+                        "y": 168.0
+                    },
+                    "uuid": "9a53039c-40b2-4113-9e52-4e645b4ee1d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "D4 的参考字段",
+                    "pos": {
+                        "x": 165.43,
+                        "y": 174.0
+                    },
+                    "uuid": "16426d7b-ff69-4156-b4d1-53acc104b802"
+                },
+                {
+                    "description": "D4 的 线段, 位于 F.Silkscreen",
+                    "pos": {
+                        "x": 164.735,
+                        "y": 174.8
+                    },
+                    "uuid": "481a920b-6c04-4c4f-8b38-2e71c811b376"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
             "description": "Silkscreen clearance",
             "items": [
                 {
@@ -52,6 +263,75 @@
                         "y": 139.84
                     },
                     "uuid": "c235445a-5e71-4540-b60c-287bea978021"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U8 的参考字段",
+                    "pos": {
+                        "x": 171.88,
+                        "y": 156.98
+                    },
+                    "uuid": "41e013e1-0ca8-45be-a766-c27b19d0c531"
+                },
+                {
+                    "description": "R48 的 线段, 位于 B.Silkscreen",
+                    "pos": {
+                        "x": 170.846359,
+                        "y": 156.62
+                    },
+                    "uuid": "f75d8b79-3832-462e-9b29-591eca15b5fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "R48 的 线段, 位于 B.Silkscreen",
+                    "pos": {
+                        "x": 170.846359,
+                        "y": 157.38
+                    },
+                    "uuid": "049a5bf0-b327-4b61-bc9e-c3b7963f8249"
+                },
+                {
+                    "description": "U8 的参考字段",
+                    "pos": {
+                        "x": 171.88,
+                        "y": 156.98
+                    },
+                    "uuid": "41e013e1-0ca8-45be-a766-c27b19d0c531"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "C35 的参考字段",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 173.078
+                    },
+                    "uuid": "1ba4e7fb-9336-464c-b1ac-c069e3f0753a"
+                },
+                {
+                    "description": "L1 的 线段, 位于 B.Silkscreen",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 172.0
+                    },
+                    "uuid": "9a617232-262c-41e2-aaf8-13e1f6858c04"
                 }
             ],
             "severity": "warning",
@@ -98,6 +378,29 @@
                         "y": 142.5
                     },
                     "uuid": "8d0dd0de-ecc2-40ce-90ab-ff96fbe8d716"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U8 的参考字段",
+                    "pos": {
+                        "x": 171.88,
+                        "y": 156.98
+                    },
+                    "uuid": "41e013e1-0ca8-45be-a766-c27b19d0c531"
+                },
+                {
+                    "description": "B.Cu 上 R48 的焊盘 2 [/BUCK_COMP_RC]",
+                    "pos": {
+                        "x": 171.51,
+                        "y": 157.0
+                    },
+                    "uuid": "4441fb7a-51fc-4ff4-b39d-97ac4a037703"
                 }
             ],
             "severity": "warning",

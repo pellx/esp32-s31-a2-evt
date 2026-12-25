@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-25",
+  "project": "ESP32-S31 A2-EVT current revision",
+  "controller": "ESP32-S31-WROOM-1-N16R16V",
+  "schematic": {
+    "components": 105,
+    "named_nets": 95,
+    "xml_nets_including_explicit_nc": 112,
+    "explicit_nc": 17,
+    "pin_table_rows": 176
+  },
+  "pcb": {
+    "layers": 2,
+    "outline_mm": {"width": 80.0, "height": 80.0, "origin": [100.0, 100.0]},
+    "footprints": 109,
+    "tracks": 1418,
+    "vias": 356,
+    "unrouted": 0,
+    "zones": ["+3V3", "GND_FCu", "GND_BCu", "antenna_keepout"]
+  },
+  "checks": {
+    "kicad_version": "10.0.9",
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 20,
+    "drc_unrouted": 0,
+    "drc_warning_breakdown": {
+      "hole_to_hole": 1,
+      "lib_footprint_mismatch": 1,
+      "silk_over_copper": 3,
+      "silk_overlap": 5,
+      "track_dangling": 8,
+      "via_dangling": 2
+    },
+    "source_reports": ["reports/erc.json", "reports/drc.json", ".copper/verify.json"]
+  },
+  "power_revision": {
+    "buck": "U2 MP1584EN-LF-Z",
+    "removed": ["U6", "U7", "AMS1117 divided rails"],
+    "reverse_current_block": "U8 TPS22910A family on J12 +3V3_EXT input",
+    "bootstrap": "D4 external +5V to BUCK_BST",
+    "decoupling": "C38 at J12 input, C39 at +3V3 output",
+    "microphone_interface": "J13 INMP441 module, +3V3/GND/IO15/IO16/IO17"
+  },
+  "limitations": [
+    "The 80 x 80 mm outline was chosen in this pass to fit the revised power island and was not separately confirmed by the user.",
+    "U2 uses a local footprint correction that differs from the library copy.",
+    "Peak current, thermal rise, ripple, reverse injection, USB UVC, TF, display, touch, audio, wireless and concurrent operation remain unmeasured.",
+    "No new manufacturing data or production release package was generated. Do not release for fabrication."
+  ]
+}

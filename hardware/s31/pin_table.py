@@ -22,6 +22,8 @@ PORTS = {
     "J9": ("LCD 18 针 FPC（暂定）", 18),
     "J10": ("电容触摸 6 针 FPC（暂定）", 6),
     "J11": ("Type-C 烧录口", 16),
+    "J12": ("3.3 V 独立输入", 2),
+    "J13": ("INMP441 麦克风模块", 5),
 }
 U1_NAMES = """GND 3V3 EN IO2 IO3 IO4 IO5 IO0 IO1 IO6 IO7 IO35 IO33 IO34
 IO20 IO21 IO22 IO23 IO24 IO25 IO36 IO37 IO38 IO39 IO40 IO60 IO61 IO42
@@ -76,6 +78,9 @@ DISPLAY = {
     "IO25": ("GPIO25 / LCD_RST", "输出", "显示复位低有效，R29 上拉", ""),
 }
 FUNCTIONS.update(DISPLAY)
+FUNCTIONS["IO15"] = ("GPIO15 / I2S_BCLK", "双向可配置", "复用 INMP441 麦克风模块位时钟，J13.3。使用麦克风时 J7.5 不作独立 GPIO", "")
+FUNCTIONS["IO16"] = ("GPIO16 / I2S_WS", "双向可配置", "复用 INMP441 麦克风模块字选择，J13.4。使用麦克风时 J7.6 不作独立 GPIO", "")
+FUNCTIONS["IO17"] = ("GPIO17 / I2S_SD", "双向可配置", "复用 INMP441 麦克风模块数据，J13.5。使用麦克风时 J7.7 不作独立 GPIO", "")
 FLEX = "J9/J10 与 J6 外接模块二选一。断电插拔，须核实裸屏料号、针序、间距、触点面、厚度和背光额定值"
 FLEX_SOURCE = "鸿讯 28005 V1.1 第4页内部电路仅供参考，裸屏规格待核"
 JTAG = {54: "MTDO", 55: "MTCK", 56: "MTDI", 57: "MTMS"}
@@ -101,6 +106,8 @@ PIN_NETS = {
     "J8": "+3V3 /IO33 /IO34 /IO42 /IO43 /IO44 /IO45 /IO46 /IO47 /IO52 /IO53 /IO54 /IO55 /IO56 /IO57 GND",
     "J9": "GND /IO25 /IO20 /IO24 /IO23 /IO21 /IO22 GND +3V3_SD_LCD +3V3_SD_LCD /K1 /K2 /K3 /K4 NC NC NC NC",
     "J10": "+3V3_SD_LCD /IO9 /IO8 /IO11 /IO10 GND",
+    "J12": "+3V3 GND",
+    "J13": "+3V3 GND /IO15 /IO16 /IO17",
 }
 
 
@@ -254,6 +261,16 @@ def port_info(ref, pin, name, net, module_pin):
         return "GND", "地", "0 V", "公共地", ""
     if ref == "J2":
         return "5V IN", "电源输入", "5 V", "接稳压 5 V，注意极性，禁止从 USB 主机口供电", ""
+    if ref == "J12":
+        return "3V3 IN", "电源输入", "3.3 V", "独立 3.3 V 直供入口。与 J2 的 5 V 输入互斥，禁止同时接入或向稳压器反灌", "本轮目标图；A2-EVT 原理图"
+    if ref == "J13":
+        mic = {"1": ("3V3", "电源输入", "3.3 V", "INMP441 模块供电，禁止接 5 V"),
+               "2": ("GND", "地", "0 V", "INMP441 模块共地"),
+               "3": ("I2S_BCLK", "主控输出", LOGIC, "INMP441 模块 I²S 位时钟，复用 GPIO15"),
+               "4": ("I2S_WS", "主控输出", LOGIC, "INMP441 模块 I²S 字选择，复用 GPIO16"),
+               "5": ("I2S_SD", "主控输入", LOGIC, "INMP441 模块 I²S 数据，复用 GPIO17")}
+        signal, direction, voltage, note = mic[pin]
+        return signal, direction, voltage, note + "。这是模块接口，不等同于已焊接裸 MEMS 麦克风", "本轮目标图；A2-EVT 原理图"
     if ref == "J3" and pin == "1":
         return "VBUS", "电源输出", "5 V（使能后）", "500 mA 为设计预算，禁止反向供电", ""
     if ref == "J5":

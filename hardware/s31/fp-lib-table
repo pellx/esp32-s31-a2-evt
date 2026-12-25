@@ -6,6 +6,8 @@
 	(lib (name "Connector_Card") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_Card.pretty") (options "") (descr "Card and card holder footprints"))
 	(lib (name "Connector_JST") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_JST.pretty") (options "") (descr "JST connector footprints www.jst.com"))
 	(lib (name "Connector_PinHeader_2.54mm") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_PinHeader_2.54mm.pretty") (options "") (descr "Pin headers, 2.54mm pitch"))
+	(lib (name "Connector_PinHeader_2.00mm") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_PinHeader_2.00mm.pretty") (options "") (descr "Pin headers, 2.00mm pitch"))
+	(lib (name "Connector_PinHeader_1.27mm") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Connector_PinHeader_1.27mm.pretty") (options "") (descr "Pin headers, 1.27mm pitch"))
 	(lib (name "Inductor_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Inductor_SMD.pretty") (options "") (descr "Inductor footprints, surface mount"))
 	(lib (name "MountingHole") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/MountingHole.pretty") (options "") (descr "Mechanical fasteners"))
 	(lib (name "Package_SO") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_SO.pretty") (options "") (descr "Small Outline Integrated Circuits (SOIC, SSOP, xSOP, xSO)"))

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>.\s31.kicad_sch</source>
-    <date>2026-12-22T22:08:02</date>
+    <source>.\\s31.kicad_sch</source>
+    <date>2026-12-25T10:24:43</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company/>
         <rev>A2-EVT</rev>
         <date>2026-12-22</date>
-        <source>s31.kicad_sch</source>
+        <source>.\\s31.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -1158,6 +1158,59 @@
             <pin num="B6"/>
             <pin num="A8"/>
             <pin num="B8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>3V3 IN</value>
+      <footprint>Connector_PinHeader_2.00mm:PinHeader_1x02_P2.00mm_Vertical_SMD_Pin1Left</footprint>
+      <description>Alternative direct 3.3 V board power input. Do not connect with J2 5 V input.</description>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.00mm:PinHeader_1x02_P2.00mm_Vertical_SMD_Pin1Left</field>
+        <field name="Datasheet"/>
+        <field name="Description">Alternative direct 3.3 V board power input. Do not connect with J2 5 V input.</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="s31"/>
+      <property name="Sheetfile" value="s31.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93687665-3111-45c8-beec-604d5f2def9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>INMP441 MIC</value>
+      <footprint>Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical_SMD_Pin1Left</footprint>
+      <description>On-board I2S microphone module interface, 3.3 V only</description>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical_SMD_Pin1Left</field>
+        <field name="Datasheet"/>
+        <field name="Description">On-board I2S microphone module interface, 3.3 V only</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x05" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="s31"/>
+      <property name="Sheetfile" value="s31.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4b71955-1e6a-45ec-bd6f-f3b7aa5fab44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
           </pins>
         </unit>
       </units>
@@ -2586,6 +2639,26 @@
         <pin num="3" name="Pin_3" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x05">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Connector_Generic" part="Conn_01x06">
       <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
@@ -3032,6 +3105,8 @@
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="C24" pin="1" pintype="passive"/>
       <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="J12" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J13" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J8" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
@@ -3202,14 +3277,17 @@
       <node ref="U1" pin="48" pinfunction="IO14_48" pintype="bidirectional"/>
     </net>
     <net code="27" name="/IO15" class="Default">
+      <node ref="J13" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J7" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="49" pinfunction="IO15_49" pintype="bidirectional"/>
     </net>
     <net code="28" name="/IO16" class="Default">
+      <node ref="J13" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J7" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="U1" pin="50" pinfunction="IO16_50" pintype="bidirectional"/>
     </net>
     <net code="29" name="/IO17" class="Default">
+      <node ref="J13" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="J7" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="U1" pin="51" pinfunction="IO17_51" pintype="bidirectional"/>
     </net>
@@ -3515,6 +3593,8 @@
       <node ref="J11" pin="B1" pinfunction="GND_B1" pintype="passive"/>
       <node ref="J11" pin="B12" pinfunction="GND_B12" pintype="passive"/>
       <node ref="J11" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J12" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J13" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J3" pin="4" pinfunction="GND_4" pintype="power_in"/>
       <node ref="J3" pin="SH" pinfunction="Shield_SH" pintype="passive"/>

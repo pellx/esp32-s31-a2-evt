@@ -1,4 +1,4 @@
-KiCad 10.0.9  s31.kicad_pcb
+KiCad 10.0.9  main\hardware\s31\s31.kicad_pcb
   /PHY_D-  U1.54 -> R6.1  2.976985 mm  vias=1
   /USB_D-  R6.2 -> D1.1 -> D1.6 -> J3.2  18.580307 mm  vias=0
 D- total=21.557291 mm  vias=1

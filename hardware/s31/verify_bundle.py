@@ -298,7 +298,7 @@ def netlist(xml):
 EXPECTED_NC = {"U1.21", "U1.26", "J11.A8", "J11.B8"}
 EXPECTED_NC.update(f"J9.{i}" for i in range(15, 19))
 EXPECTED_NC.update(f"U5.{i}" for i in range(7, 16))
-NET_COUNTS = (89, 104, 365)  # 元件、含 NC 的网、含 NC 的端点
+NET_COUNTS = (91, 104, 372)  # 元件、含 NC 的网、含 NC 的端点
 
 
 def check_a2(parts, pins):

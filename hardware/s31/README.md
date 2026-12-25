@@ -9,7 +9,8 @@
 - 规则：`s31.kicad_dru`
 - BOM：`bom.csv`
 - 逐针表：`pins.csv`，176 条引脚数据行（含表头共 177 行）
-- 历史手册：[ESP32-S31-用户手册-A2-EVT.pdf](ESP32-S31-用户手册-A2-EVT.pdf)。本轮不重新生成用户手册或 PDF
+- 历史手册：[ESP32-S31-用户手册-A2-EVT.pdf](ESP32-S31-用户手册-A2-EVT.pdf)
+- 本轮修改说明：[ESP32-S31-本轮修改说明.pdf](ESP32-S31-本轮修改说明.pdf)
 - 制造资料：[fabrication-review/README.md](fabrication-review/README.md)
 
 工程包含 91 件器件、104 个命名网络、87 个已连接网络和 17 个 NC。常用小阻容优先采用英制 0402，电解、钽电容、功率和连接器按耐压、功耗及机械尺寸采用更大封装。

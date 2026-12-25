@@ -11,7 +11,7 @@
 - 逐针表：`pins.csv`，176 条引脚数据行
 - 网表：`reports/s31.xml`
 - 校验摘要：`reports/current-summary.json`
-- 本轮修改说明：[ESP32-S31-本轮修改说明.pdf](ESP32-S31-本轮修改说明.pdf)
+- PDF 修改说明不纳入 GitHub，单独提供
 
 ## 供电与接口
 

@@ -1,0 +1,6 @@
+# ESP32-S31 project root
+# PDF deliverables are kept outside this GitHub repository.
+*.pdf
+/.copper/
+/copper-out/
+/manual-build/

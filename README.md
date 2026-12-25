@@ -11,7 +11,8 @@
 - 逐针表：`pins.csv`，176 条引脚数据行
 - 网表：`reports/s31.xml`
 - 校验摘要：`reports/current-summary.json`
-- PDF 修改说明不纳入 GitHub，单独提供
+- Gerber 与 Excellon 钻孔文件单独输出在工作区 `release-staging/ESP32-S31-A2-EVT-fab/`
+- 用户手册 PDF 单独提供，不纳入 GitHub 工程仓库
 
 ## 供电与接口
 
@@ -21,6 +22,6 @@ J2 5 V 与 J12 3.3 V 必须互斥使用。J13 提供 INMP441 模块的 3.3 V、G
 
 ## 验证与限制
 
-当前 ERC 为 0 errors、0 warnings。DRC 为 0 errors、20 warnings，未布线为 0。warning 包含孔间距、U2 局部封装与库副本不一致、dangling track、dangling via 和丝印提示。U2 的局部封装修正和 80 × 80 mm 板框决策都需要在后续实物评审中确认。
+当前 ERC 为 0 errors、0 warnings。DRC 为 0 errors、22 warnings，未布线为 0。warning 包含 1 个孔间距、1 个库封装不一致、3 个 silk over copper、5 个 silk overlap、9 个 dangling track 和 3 个 dangling via。当前 ZIP 版本的 Gerber、PTH/NPTH 钻孔文件已经重新生成，制造放行仍未完成。
 
-峰值电流、温升、纹波、反向注入、USB 摄像头 UVC、TF、显示、触摸、音频、无线和并发功能尚未实测。本轮没有生成新的制造资料或生产放行包，不能直接下单或投板。
+峰值电流、温升、纹波、反向注入、USB 摄像头 UVC、TF、显示、触摸、音频、无线和并发功能尚未实测。U2 局部封装修正仍需实物核对。工程文件、制造输出和用户手册均不能替代板厂审查与样板验收。
